@@ -20,7 +20,9 @@
   "result_directory": {
     "path": "records/",
     "title": "Canadian product-origin records and label criteria",
-    "additional_paths": ["establishments/"]
+    "additional_paths": [
+      "establishments/"
+    ]
   },
   "dataset": {
     "title": "Canadian product-origin claims and sources",
@@ -29,19 +31,28 @@
   },
   "data_info": {
     "mode": "snapshot",
-    "cadence": "Monthly",
+    "cadence": "Monthly product checks; meat-establishment directory refreshed manually",
     "detail": "Named product origin claims and a separately dated CFIA meat-establishment number lookup. Product wording is checked monthly; the establishment file is refreshed separately.",
     "probes": [
       {
         "label": "Monitored source wording last matched",
         "url": "https://coolcode.ca/maplelabel/data/status.json",
-        "path": ["checked_at"],
-        "count_at": { "path": ["product_count"], "unit": "products" }
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "product_count"
+          ],
+          "unit": "products"
+        }
       },
       {
         "label": "Product evidence reviewed",
         "url": "https://coolcode.ca/maplelabel/data/status.json",
-        "path": ["reviewed_at"]
+        "path": [
+          "reviewed_at"
+        ]
       }
     ]
   }
