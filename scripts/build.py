@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from search_metadata import add_search_metadata
+from establishment_pages import publish_establishments
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://coolcode.ca/maplelabel/'
@@ -112,10 +113,11 @@ def build(root=ROOT):
 
         def publish(path,title,heading,desc,body,home=False):
             prefix='../'*path.count('/') if path else './'
-            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+'</div>'
+            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
-            values={'TITLE':e(title)+' · Maple Label','DESC':e(desc),'PREFIX':prefix,'NAV':nav,'FOOTER':footer,'BODY':body,'HEADING':e(heading),'META':head,'INTRO':e(desc),'SCRIPT':'<script type="module" src="./app.mjs"></script>' if home else ''}
+            script = '<script type="module" src="./app.mjs"></script>' if home else ('<script type="module" src="../establishments.mjs"></script>' if path == 'establishments/' else '')
+            values={'TITLE':e(title)+' · Maple Label','DESC':e(desc),'PREFIX':prefix,'NAV':nav,'FOOTER':footer,'BODY':body,'HEADING':e(heading),'META':head,'INTRO':e(desc),'SCRIPT':script}
             html=template
             for k,v in values.items():html=html.replace('{{'+k+'}}',v)
             if home:
@@ -186,6 +188,7 @@ def build(root=ROOT):
                 body+='<p>'+a('../quebec-cheese-and-coffee/','Read both Québec labels side by side')+'</p>'
             body+='</section><p>'+a('../../?product='+r['id']+'#comparison','Open this product in the finder')+' · '+a('../','All product records')+'</p>'
             publish(profile_url(r),r['name']+' · '+r['claim'],r['name'],r['summary'],body)
+        publish_establishments(root, publish)
         sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
         for path in sorted(paths):
             ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=BASE+path

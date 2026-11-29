@@ -4,7 +4,12 @@
 
 <!-- coolcode:guide -->
 Compare OKA Original cheese with Hortus espresso roasted in Laval. One Québec mark documents where the main ingredients come from and the other documents processing. Each product record separates ingredient or material origin, manufacturing and company ownership, with a link to the original evidence.
+Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised.
 <!-- /coolcode:guide -->
+
+## Refresh meat-establishment numbers
+
+Run `python3 scripts/refresh_establishments.py` to download the latest public CFIA CSV. Review the changes and run the existing tests and build before committing and publishing. This import is separate from the monthly product-source checks. The page shows the CFIA snapshot retrieval date and links to the current official list.
 
 ## Where the records come from
 

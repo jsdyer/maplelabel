@@ -39,7 +39,8 @@ class Records(unittest.TestCase):
         build(self.root)
         site=self.root/'dist';urls={e[0].text for e in ET.parse(site/'sitemap.xml').getroot()}
         self.assertIn(BASE+'records/',urls)
-        self.assertEqual(len(urls),len(self.data['products'])+3)
+        establishments = json.loads((self.root/'web/data/establishments.json').read_text())['records']
+        self.assertEqual(len(urls), len(self.data['products']) + 4 + len({r['slug'] for r in establishments}))
         visited=set();queue=[BASE+'records/']
         while queue:
             u=queue.pop()

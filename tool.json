@@ -19,7 +19,8 @@
   "access": "browser",
   "result_directory": {
     "path": "records/",
-    "title": "Canadian product-origin records and label criteria"
+    "title": "Canadian product-origin records and label criteria",
+    "additional_paths": ["establishments/"]
   },
   "dataset": {
     "title": "Canadian product-origin claims and sources",
@@ -29,7 +30,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Monthly",
-    "detail": "Named products, producer statements and regional program listings are reviewed individually. Monthly checks test selected source wording, with manual sources and review dates identified.",
+    "detail": "Named product origin claims and a separately dated CFIA meat-establishment number lookup. Product wording is checked monthly; the establishment file is refreshed separately.",
     "probes": [
       {
         "label": "Monitored source wording last matched",
