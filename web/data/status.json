@@ -6,6 +6,10 @@
   "scheduled_sources": 17,
   "editorial_sources": 3,
   "needs_review": [
+    "maple",
+    "maplearea",
+    "mapleowner",
+    "salt",
     "veritas",
     "lee-valley"
   ]
