@@ -121,7 +121,11 @@ def build(root=ROOT):
             html=template
             for k,v in values.items():html=html.replace('{{'+k+'}}',v)
             if home:
-                dataset={'@type':'Dataset','@id':BASE+'#products','name':tool['dataset']['title'],'description':tool['data_info']['detail'],'isBasedOn':[sources[k]['url'] for k in ('cfia','bureau')],'distribution':{'@type':'DataDownload','contentUrl':BASE+tool['dataset']['file'],'encodingFormat':'application/json'}}
+                dataset={'@type':'Dataset','@id':BASE+'#products','name':tool['dataset']['title'],
+                         'description':tool['data_info']['detail'],
+                         'creator':{'@type':'Organization','name':'CoolCode','url':'https://coolcode.ca/'},
+                         'isBasedOn':[sources[k]['url'] for k in ('cfia','bureau')],
+                         'distribution':{'@type':'DataDownload','contentUrl':BASE+tool['dataset']['file'],'encodingFormat':'application/json'}}
                 html=add_search_metadata(html,tool,category='ReferenceApplication',datasets=[dataset])
             else:
                 paths.append(path)
