@@ -37,4 +37,8 @@ To run the browser journey, install `tests/browser-requirements.txt` and Playwri
 
 ## Publication
 
+Lee Valley’s Canadian product and company pages return a security challenge to automated requests. They receive editorial checks. Each dated check appears next to its source on the product record.
+
+The Maple Syrup Leaf Bottle record links the product listing, syrup harvest description, processor statement and dated ownership history separately.
+
 The source repository is [jsdyer/maplelabel](https://github.com/jsdyer/maplelabel). Its Pages workflow builds the site, runs unit and browser tests and retains a preview artifact for pushes to main, pull requests and manual dispatches. Successful main builds deploy to [Maple Label](https://coolcode.ca/maplelabel/) through GitHub Pages. The monthly check dispatches the same publication workflow after recording the source status.

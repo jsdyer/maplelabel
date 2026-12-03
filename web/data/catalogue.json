@@ -100,6 +100,7 @@
       "sources": [
         "maple",
         "maplearea",
+        "mapleprocessor",
         "mapleowner"
       ],
       "related": [
@@ -362,6 +363,15 @@
       ]
     },
     {
+      "id": "mapleprocessor",
+      "name": "Acadian Maple · purchaser and processor statement",
+      "url": "https://acadianmaple.com/",
+      "mode": "scheduled",
+      "anchors": [
+        "purchaser and processor of Nova Scotia produced maple syrup"
+      ]
+    },
+    {
       "id": "mapleowner",
       "name": "Acadian Maple · sourcing and company history",
       "url": "https://acadianmaple.com/pages/acadian-maple-syrup",
@@ -434,10 +444,12 @@
       "id": "veritas",
       "name": "Lee Valley · Veritas Low-Angle Block Plane",
       "url": "https://www.leevalley.com/en-ca/shop/tools/hand-tools/planes/block/47881-veritas-low-angle-block-plane",
-      "mode": "scheduled",
+      "mode": "editorial",
       "anchors": [
         "Veritas Low-Angle Block Plane Made in Canada"
-      ]
+      ],
+      "reviewed_at": "2026-12-03",
+      "review_note": "The publisher’s automated access check returned HTTP 429."
     },
     {
       "id": "cfia",
@@ -474,10 +486,12 @@
       "id": "lee-valley",
       "name": "Lee Valley Tools · company ownership",
       "url": "https://www.leevalley.com/en-ca/aboutus",
-      "mode": "scheduled",
+      "mode": "editorial",
       "anchors": [
         "Lee Valley is a family-owned Canadian business"
-      ]
+      ],
+      "reviewed_at": "2026-12-03",
+      "review_note": "The publisher’s automated access check returned HTTP 429."
     }
   ]
 }

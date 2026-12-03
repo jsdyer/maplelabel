@@ -50,6 +50,8 @@ def validate(data, status):
         if status.get(field):
             date.fromisoformat(status[field])
     for source in sources.values():
+        if source.get('reviewed_at'):
+            date.fromisoformat(source['reviewed_at'])
         url = urlsplit(source['url'])
         if not url.hostname or url.scheme != 'https' or url.username or not source['anchors'] or source['mode'] not in ('scheduled','editorial'):
             raise ValueError('Invalid source record')
@@ -87,6 +89,10 @@ def links(r, sources, status):
     for key in r['sources']:
         s = sources[key]
         mode = 'Editorial review' if s['mode']=='editorial' else 'Scheduled text check'
+        if s.get('reviewed_at'):
+            mode += ' · publisher wording reviewed ' + s['reviewed_at'] + ' UTC'
+            if s.get('review_note'):
+                mode += '. ' + s['review_note']
         if key in status['needs_review']:
             mode += ' · needs review'
         result.append(f'<li>{a(s["url"],s["name"])} <small>{e(mode)}</small></li>')
