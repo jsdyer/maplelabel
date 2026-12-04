@@ -1,7 +1,7 @@
 {
   "id": "maplelabel",
   "title": "Maple Label",
-  "description": "Compare Canadian origin claims on named products and see what the sources say about ingredients, manufacturing and ownership.",
+  "description": "Trace ingredients, manufacturing and ownership on selected Canadian products. Try a label quiz, compare two brands or look up a meat inspection number.",
   "task_label": "Made in Canada Finder",
   "category": "explorers",
   "tags": [
@@ -10,7 +10,13 @@
     "product origin",
     "food labels",
     "manufacturing",
-    "local products"
+    "local products",
+    "Canadian brands",
+    "retail",
+    "origin quiz",
+    "ingredients",
+    "ownership",
+    "meat inspection numbers"
   ],
   "icon": "badge-check",
   "url": "/maplelabel/",
@@ -55,5 +61,11 @@
         ]
       }
     ]
-  }
+  },
+  "use_cases": [
+    {
+      "path": "records/label-quiz/",
+      "title": "Can you trace the ingredients and makers behind Canadian labels?"
+    }
+  ]
 }

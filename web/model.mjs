@@ -36,7 +36,7 @@ export function matching(products, filters, rules) {
 export function selection(products, params) {
   const byId = new Map(products.map((item) => [item.id, item]));
   const first =
-    byId.get(params.get("product")) || byId.get("oka-original") || products[0];
+    byId.get(params.get("product")) || byId.get("oat-original") || byId.get("oka-original") || products[0];
   const requested = byId.get(params.get("compare"));
   const second =
     requested && requested !== first ? requested : byId.get(first.related[0]);

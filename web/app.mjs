@@ -1,4 +1,4 @@
-import { matching, selection } from "./model.mjs";
+import { matching, selection } from "./model.mjs?v=3";
 const $ = (id) => document.getElementById(id);
 function node(tag, text) {
   const n = document.createElement(tag);
@@ -23,7 +23,7 @@ function unique(rows, field) {
 async function boot() {
   const response = await fetch("./data/catalogue.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Catalogue unavailable");
-  const { products, rules: ruleList } = await response.json();
+  const { products, rules: ruleList, reviewed_at, sources } = await response.json();
   const rules = new Map(ruleList.map((r) => [r.id, r]));
   const byId = new Map(products.map((p) => [p.id, p]));
   const query = new URLSearchParams(location.search);
@@ -31,10 +31,10 @@ async function boot() {
   const listings = products.map((p) => [p.id, p.name + " · " + p.brand])
     .sort((a, b) => a[1].localeCompare(b[1], "en-CA"));
   options("province", [
-    ["", "All provinces"],
+    ["", "All places"],
     ...unique(products, "province").map((s) => [s, s]),
     ...(products.some((p) => !p.province)
-      ? [["unspecified", "Province unspecified"]]
+      ? [["unspecified", "Location unspecified"]]
       : []),
   ]);
   options("category", [
@@ -65,6 +65,9 @@ async function boot() {
       listings.filter(([id]) => id !== left.id),
     );
     $("compare").value = right.id;
+    $("pair-summary").textContent = left.brand + " and " + right.brand +
+      ". Check ingredients, processing and ownership separately. A blank in the evidence leaves that question open.";
+    $("share-pair").href = "./?" + new URLSearchParams({product:left.id, compare:right.id}) + "#comparison";
     $("comparison-cards").replaceChildren(
       ...[left, right].map((p) => {
         const box = node("article");
@@ -89,7 +92,12 @@ async function boot() {
           dl.append(row);
         }
         box.append(
+          node("p", p.summary),
           dl,
+          link("Read the original listing", sources.find(s => s.id === p.sources[0]).url),
+          node("p", "Reviewed " + (p.reviewed_at || reviewed_at)),
+          link("What this wording means", "./records/label-guide/#" + p.rule),
+          node("br"),
           link("Sources and product record", "./records/" + p.id + "/"),
         );
         return box;
@@ -120,7 +128,7 @@ async function boot() {
     const hits = matching(products, state(), rules);
     $("count").textContent = hits.length
       ? hits.length + " of " + products.length + " product records"
-      : "No matching products. Clear a filter or try another name.";
+      : "No match in this selected collection. Clear filters or try a brand, ingredient or place.";
     $("more").hidden = hits.length <= limit;
     $("more").textContent = expanded ? "Show fewer" : "Show all " + hits.length + " matches";
     $("more").setAttribute("aria-expanded", String(expanded));
@@ -137,6 +145,7 @@ async function boot() {
           $("product").value = p.id;
           drawCards(p.related[0]);
           address();
+          history.replaceState(null, "", "#comparison");
           $("comparison").scrollIntoView({ block: "start" });
           $("product").focus({ preventScroll: true });
         });
@@ -154,6 +163,7 @@ async function boot() {
     expanded = false;
     showResults();
     address();
+    if (location.hash === "#comparison") history.replaceState(null, "", "#finder");
   });
   $("filters").addEventListener("submit", (e) => e.preventDefault());
   $("filters").addEventListener("reset", () => {
@@ -169,12 +179,22 @@ async function boot() {
     $(id).addEventListener("change", () => {
       drawCards();
       address();
+      history.replaceState(null, "", "#comparison");
     });
+  $("another").onclick = () => {
+    const candidates = products.filter(p => p.id !== $("product").value);
+    const next = candidates[Math.floor(Math.random() * candidates.length)];
+    $("product").value = next.id;
+    drawCards(next.related[0]);
+    address();
+    history.replaceState(null, "", "#comparison");
+    $("product").focus();
+  };
   drawCards(second.id);
   showResults();
-  for (const id of ["finder", "filters", "results", "comparison"])
+  for (const id of ["finder", "filters", "results", "comparison", "by-place"])
     $(id).hidden = false;
-  if (location.hash === "#comparison") $("comparison").scrollIntoView();
+  if (["#comparison", "#finder"].includes(location.hash)) document.querySelector(location.hash).scrollIntoView();
 }
 boot().catch(() => {
   $("finder").hidden = false;

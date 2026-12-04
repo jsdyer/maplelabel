@@ -124,6 +124,7 @@
         "salt"
       ],
       "related": [
+        "bonavista-salt",
         "maple-leaf-bottle",
         "steel-cut-oat-blend"
       ]
@@ -146,6 +147,7 @@
         "cfia"
       ],
       "related": [
+        "red-fife",
         "oka-original",
         "fleur-de-sel"
       ]
@@ -252,6 +254,7 @@
         "qc"
       ],
       "related": [
+        "valencia-peanut-butter",
         "alfalfa-raw-honey"
       ],
       "reviewed_at": "2026-12-04"
@@ -315,6 +318,7 @@
         "qc"
       ],
       "related": [
+        "oat-original",
         "oat-milk-plain"
       ],
       "reviewed_at": "2026-12-04"
@@ -378,6 +382,7 @@
         "bc"
       ],
       "related": [
+        "creamed-honey",
         "maple-leaf-bottle"
       ],
       "reviewed_at": "2026-12-04"
@@ -802,8 +807,222 @@
         "socks"
       ],
       "related": [
+        "langford-parka",
         "veritas-block-plane",
         "roustan-hockey-sticks"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "oat-original",
+      "name": "Oat Original, chilled carton",
+      "brand": "Earth’s Own",
+      "province": null,
+      "category": "Drinks",
+      "rule": "local",
+      "claim": "Canadian oats, made in Canada",
+      "summary": "The maker names three Prairie provinces as oat suppliers. A particular carton does not have a farm identified here.",
+      "inputs": "Canadian oats from Alberta, Saskatchewan and Manitoba. Other ingredients can have different origins.",
+      "processing": "Earth’s Own labels this drink as made in Canada.",
+      "ownership": null,
+      "sources": [
+        "oat-original-page"
+      ],
+      "related": [
+        "almond-original",
+        "earths-own-oat-protein",
+        "oat-milk-plain"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "almond-original",
+      "name": "Almond Original, chilled carton",
+      "brand": "Earth’s Own",
+      "province": null,
+      "category": "Drinks",
+      "rule": "local",
+      "claim": "California almonds, made in Canada",
+      "summary": "The same drink has two geographic answers. Earth’s Own names California for the crop and Canada for making the drink.",
+      "inputs": "Almonds grown in California, United States. Other ingredient origins are unspecified here.",
+      "processing": "Earth’s Own identifies Canada for this drink.",
+      "ownership": null,
+      "sources": [
+        "almond-original-page"
+      ],
+      "related": [
+        "oat-original",
+        "balanced-espresso"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "bonavista-salt",
+      "name": "Finishing Sea Salt, 150 g",
+      "brand": "Newfoundland Salt Company",
+      "province": "Newfoundland and Labrador",
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Trinity Bay seawater",
+      "summary": "The producer identifies the bay and the Newfoundland town associated with its finishing salt.",
+      "inputs": "Seawater from Trinity Bay, Newfoundland.",
+      "processing": "The company describes small batches in Bonavista, Newfoundland.",
+      "ownership": null,
+      "sources": [
+        "bonavista-salt-page"
+      ],
+      "related": [
+        "fleur-de-sel",
+        "maple-leaf-bottle"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "creamed-honey",
+      "name": "Creamed Honey, 1 kg",
+      "brand": "BeeMaid",
+      "province": null,
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Canadian honey",
+      "summary": "The maker gives a country for the honey. Compare this with a BC apiary that names the community where its hives are kept.",
+      "inputs": "BeeMaid describes the honey as entirely Canadian. The product description leaves the individual apiary open.",
+      "processing": "The honey is whipped. No plant is identified here.",
+      "ownership": null,
+      "sources": [
+        "creamed-honey-page"
+      ],
+      "related": [
+        "alfalfa-raw-honey",
+        "maple-leaf-bottle"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "valencia-peanut-butter",
+      "name": "Valencia Peanut Butter, 750 g",
+      "brand": "Picard’s Peanuts",
+      "province": "Ontario",
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Made in Ontario",
+      "summary": "Picard’s describes its Ontario peanut growing history and identifies Ontario as the place where it makes this spread.",
+      "inputs": "Valencia peanuts. The family grows this variety in Norfolk County. The listing provides no lot tracing.",
+      "processing": "Picard’s says it makes this peanut butter in Ontario.",
+      "ownership": null,
+      "sources": [
+        "valencia-peanut-butter-page"
+      ],
+      "related": [
+        "kraft-smooth",
+        "creamed-honey"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "red-fife",
+      "name": "All Purpose Red Fife Flour",
+      "brand": "Better Basics Milling",
+      "province": "Alberta",
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Canadian wheat",
+      "summary": "Alberta’s export catalogue identifies Canadian wheat. The mill names farm partners in Alberta and Saskatchewan, without assigning each bag to one farm.",
+      "inputs": "The Alberta listing describes Canadian-grown wheat. The company’s farm list includes Nanton, Alberta and Vonda, Saskatchewan.",
+      "processing": "Stone milled to order. This listing gives no mill address.",
+      "ownership": null,
+      "sources": [
+        "red-fife-page",
+        "basics-farms"
+      ],
+      "related": [
+        "steel-cut-oat-blend",
+        "oat-original"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "detli-soap",
+      "name": "Detli Soap",
+      "brand": "The Yukon Soaps Company",
+      "province": "Yukon",
+      "category": "Personal care",
+      "rule": "local",
+      "claim": "Indigenous ownership in Mayo, Yukon",
+      "summary": "This bar offers separate clues about who runs the business, who gathers plants and who designed the packaging.",
+      "inputs": "Local women gather juniper berries and fireweed flowers according to the maker. Other inputs are unspecified here.",
+      "processing": "Handmade. The listing credits a Yukon artist for the packaging and gives no separate workshop address.",
+      "ownership": "The business describes Indigenous ownership and identifies Joella Hogan and her team in Mayo, Yukon.",
+      "sources": [
+        "detli-soap-page",
+        "yukon-maker"
+      ],
+      "related": [
+        "maple-leaf-bottle",
+        "qiviut-yarn"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qiviut-yarn",
+      "name": "Pure Muskox Qiviut Yarn",
+      "brand": "Nunavut Qiviut",
+      "province": "Nunavut",
+      "category": "Textiles",
+      "rule": "local",
+      "claim": "Locally sourced Arctic fibre",
+      "summary": "The company links its Arctic fibres to the community of Kugluktuk. Its range also includes blends, so check which yarn you have.",
+      "inputs": "Muskox undercoat. Nunavut Qiviut describes local sourcing for its Arctic fibres.",
+      "processing": "The company describes processing at small fibre mills. The cited range page leaves the specific mill open.",
+      "ownership": null,
+      "sources": [
+        "qiviut-yarn-page"
+      ],
+      "related": [
+        "muskox-leather",
+        "stanfields-thermal-socks"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "muskox-leather",
+      "name": "Muskox leather accessories",
+      "brand": "Arctic Canada Trading",
+      "province": "Northwest Territories",
+      "category": "Accessories",
+      "rule": "local",
+      "claim": "Banks Island muskox hides",
+      "summary": "The supplier links a family of leather accessories to hides from Banks Island. This record covers the range.",
+      "inputs": "Muskox hide from Banks Island, Northwest Territories.",
+      "processing": "The range includes business card holders and notebook covers. The source gives no individual workshop location.",
+      "ownership": null,
+      "sources": [
+        "muskox-leather-page"
+      ],
+      "related": [
+        "qiviut-yarn",
+        "langford-parka"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "langford-parka",
+      "name": "Langford Parka, 2052M",
+      "brand": "Canada Goose",
+      "province": null,
+      "category": "Clothing",
+      "rule": "local",
+      "claim": "Maker states “Made in Canada”",
+      "summary": "Canada Goose identifies the manufacturing country for this parka. Check the exact style when comparing another coat.",
+      "inputs": null,
+      "processing": "The product page names Canada. It does not provide a cost breakdown for this claim.",
+      "ownership": null,
+      "sources": [
+        "langford-parka-page"
+      ],
+      "related": [
+        "stanfields-thermal-socks",
+        "muskox-leather"
       ],
       "reviewed_at": "2026-12-04"
     }
@@ -1422,6 +1641,139 @@
         "Thermal Wool Blend Socks",
         "Made in Canada Fabric: 50% Wool / 50% Nylon",
         "Truro, NS"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "oat-original-page",
+      "name": "Earth’s Own · Oat Original, chilled carton",
+      "url": "https://earthsown.com/products/oat-original-chilled-carton/",
+      "mode": "editorial",
+      "anchors": [
+        "Alberta, Saskatchewan and Manitoba",
+        "Made in Canada"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "almond-original-page",
+      "name": "Earth’s Own · Almond Original, chilled carton",
+      "url": "https://earthsown.com/products/almond-original-chilled-carton/",
+      "mode": "editorial",
+      "anchors": [
+        "grown in California",
+        "made right here in Canada"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "bonavista-salt-page",
+      "name": "Newfoundland Salt Company · Finishing Sea Salt, 150 g",
+      "url": "https://newfoundlandsaltcompany.com/products/sea-salt",
+      "mode": "editorial",
+      "anchors": [
+        "Trinity Bay",
+        "Bonavista"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "creamed-honey-page",
+      "name": "BeeMaid · Creamed Honey, 1 kg",
+      "url": "https://www.beemaid.com/product/creamed-honey-1kg/",
+      "mode": "editorial",
+      "anchors": [
+        "100% pure Canadian honey",
+        "whipped"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "valencia-peanut-butter-page",
+      "name": "Picard’s Peanuts · Valencia Peanut Butter, 750 g",
+      "url": "https://picardpeanuts.com/product/peanut-butter/",
+      "mode": "editorial",
+      "anchors": [
+        "Norfolk County",
+        "made in Ontario"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "basics-farms",
+      "name": "Better Basics Milling · farm partners",
+      "url": "https://betterbasicsmilling.com/pages/our-farmers",
+      "mode": "editorial",
+      "anchors": [
+        "Nanton",
+        "Vonda"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "red-fife-page",
+      "name": "Government of Alberta · Better Basics Milling",
+      "url": "https://www.alberta.ca/ag-export-catalogue-better-basics-milling-company-ltd",
+      "mode": "editorial",
+      "anchors": [
+        "Canadian grown wheat",
+        "all purpose red fife flour"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "yukon-maker",
+      "name": "The Yukon Soaps Company · business profile",
+      "url": "https://yukonsoaps.com/",
+      "mode": "editorial",
+      "anchors": [
+        "Indigenous-owned",
+        "Mayo, Yukon"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "detli-soap-page",
+      "name": "The Yukon Soaps Company · Detli Soap",
+      "url": "https://yukonsoaps.com/products/natural-soap-detli-soap",
+      "mode": "editorial",
+      "anchors": [
+        "Detli",
+        "juniper berries",
+        "fireweed"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qiviut-yarn-page",
+      "name": "Nunavut Qiviut · Pure Muskox Qiviut Yarn",
+      "url": "https://nunavutqiviut.com/pages/copy-of-qiviut-yarn",
+      "mode": "editorial",
+      "anchors": [
+        "Kugluktuk",
+        "pure Muskox Qiviut Yarn"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "muskox-leather-page",
+      "name": "Arctic Canada Trading · Muskox leather accessories",
+      "url": "https://www.arcticcanadatrading.com/products/muskox-leather/",
+      "mode": "editorial",
+      "anchors": [
+        "Banks Island muskox",
+        "notebook covers"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "langford-parka-page",
+      "name": "Canada Goose · Langford Parka, 2052M",
+      "url": "https://www.canadagoose.com/en-ca/products/langford-parka-2052m?variant=53274006847712",
+      "mode": "editorial",
+      "anchors": [
+        "Langford Parka",
+        "made in canada"
       ],
       "reviewed_at": "2026-12-04"
     }

@@ -17,7 +17,7 @@ def main():
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
-                for width in (390,1280):
+                for width in (320,390,1280):
                     context=browser.new_context(viewport={'width':width,'height':844})
                     page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                     home=f'http://127.0.0.1:{server.server_port}/maplelabel/'
@@ -49,6 +49,33 @@ def main():
                     assert not errors,errors
                     out=ROOT/'browser-checks';out.mkdir(exist_ok=True)
                     page.screenshot(path=str(out/f'evidence-{width}.png'))
+                    page.goto(home)
+                    page.locator('#places a',has_text='Nunavut').click()
+                    expect(page.locator('#province')).to_have_value('Nunavut')
+                    expect(page.locator('#matches')).to_contain_text('Qiviut')
+                    page.get_by_role('link',name='Label quiz',exact=True).click()
+                    expect(page.locator('.round:visible')).to_have_count(1)
+                    page.locator('#drinks button').first.click()
+                    expect(page.locator('#drinks details')).to_have_attribute('open','')
+                    expect(page.locator('#drinks .feedback')).to_contain_text('California almonds')
+                    page.locator('#drinks button').nth(1).click()
+                    expect(page.locator('#drinks .feedback')).to_contain_text('right')
+                    page.locator('#drinks .next').click()
+                    expect(page.locator('#ketchup')).to_be_visible()
+                    page.reload()
+                    expect(page.locator('#ketchup')).to_be_visible()
+                    for tab in page.locator('.round-links a').all():
+                        tab.click()
+                        current=page.locator('.round:visible')
+                        expect(current).to_have_attribute('id',tab.get_attribute('href')[1:])
+                        current.locator('button').nth(int(current.get_attribute('data-answer'))).click()
+                        expect(current.locator('.feedback')).to_contain_text('right')
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.locator('#ownership a',has_text='Compare both product records').click()
+                    expect(page.locator('#product')).to_have_value('detli-soap')
+                    page.locator('#another').click()
+                    assert page.locator('#product').input_value()!='detli-soap'
+                    assert '#comparison' in page.locator('#share-pair').get_attribute('href')
                     page.goto(home+'establishments/')
                     page.locator('#est-query').fill('710')
                     page.locator('#est-results a').first.click()
@@ -64,6 +91,9 @@ def main():
                 plain.get_by_role('link',name='Maple Syrup Leaf Bottle',exact=True).click()
                 expect(plain.locator('main')).to_contain_text('Authentic Seacoast')
                 assert plain.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                plain.goto(home+'records/label-quiz/#salt')
+                plain.locator('#salt summary').click()
+                expect(plain.locator('#salt .paths')).to_contain_text('Trinity Bay')
                 browser.close()
         finally:
             server.shutdown()

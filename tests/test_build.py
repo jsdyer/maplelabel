@@ -42,7 +42,7 @@ class Records(unittest.TestCase):
         self.assertIn(BASE+'records/',urls)
         directory = json.loads((self.root/'web/data/establishments.json').read_text())
         establishments = directory['records'] + directory.get('earlier', [])
-        self.assertEqual(len(urls), len(self.data['products']) + 4 + len({r['slug'] for r in establishments}))
+        self.assertEqual(len(urls), len(self.data['products']) + 5 + len({r['slug'] for r in establishments}))
         visited=set();queue=[BASE+'records/']
         while queue:
             u=queue.pop()
@@ -80,6 +80,22 @@ class Records(unittest.TestCase):
         build(self.root)
         self.assertIn('Future &lt;item&gt;', (self.root/'dist/records/future-item/index.html').read_text())
         self.assertIn('future-item/', (self.root/'dist/sitemap.xml').read_text())
+
+    def test_question_sources_and_invalid_answer(self):
+        path=self.root/'web/data/questions.json'
+        questions=json.loads(path.read_text())
+        build(self.root)
+        page=(self.root/'dist/records/label-quiz/index.html').read_text()
+        products={p['id']:p for p in self.data['products']}
+        sources={s['id']:s for s in self.data['sources']}
+        for q in questions:
+            self.assertIn('id="'+q['id']+'"',page)
+            for key,*_ in q['pair']:
+                self.assertIn(sources[products[key]['sources'][0]]['url'],Page(self.root/'dist/records/label-quiz/index.html').urls)
+        questions[0]['answer']=99
+        path.write_text(json.dumps(questions))
+        with self.assertRaisesRegex(ValueError,'Invalid label question'):
+            build(self.root)
 
     def test_bad_related_link_and_untrusted_url_rejected(self):
         self.data['products'][0]['related']=['not-a-real-product']

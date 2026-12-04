@@ -1,0 +1,62 @@
+[
+  {
+    "id":"drinks", "label":"Oat or almond?", "question":"Both drinks are made in Canada. Where do the crops grow?",
+    "choices":["Both in Canada","Canadian oats and California almonds","California oats and Canadian almonds"], "answer":1,
+    "why":"Earth’s Own names three Prairie provinces for its oats and California for its almonds. The place where the drink is made answers a different question.",
+    "pair":[["oat-original","Oat","carton","Prairie oats","Made in Canada"],["almond-original","Almond","carton","California almonds","Made in Canada"]]
+  },
+  {
+    "id":"ketchup","label":"Ketchup","question":"Which record tells you where the tomatoes grew?",
+    "choices":["French’s","Canada Sauce","Both"],"answer":0,
+    "why":"French’s identifies Canadian tomatoes. The Québec certification for Canada Sauce establishes processing in Québec. The tomatoes could come from elsewhere.",
+    "pair":[["frenchs-ketchup","French’s","bottle","Canadian tomatoes","Prepared in Canada"],["canada-sauce-ketchup","Canada Sauce","bottle","Tomato origin unknown","Processed in Québec"]]
+  },
+  {
+    "id":"salt","label":"Atlantic sea salt","question":"How precisely can you trace the seawater for these salts?",
+    "choices":["Only to Canada","One company names a bay","Both companies name a bay"],"answer":2,
+    "why":"The sources identify two Atlantic bays. A place name on a salt package can be much more specific than a country claim.",
+    "pair":[["fleur-de-sel","Fleur de Sel","jar","St. Margaret’s Bay, NS","Handmade in batches"],["bonavista-salt","Finishing salt","jar","Trinity Bay, NL","Bonavista, NL"]]
+  },
+  {
+    "id":"peanuts","label":"Peanut butter","question":"Which record connects the peanut variety to farms in Ontario?",
+    "choices":["Both","Picard’s","Kraft"],"answer":1,
+    "why":"Picard’s describes growing Valencia peanuts in Norfolk County. This history cannot trace a specific jar. The Québec program identifies processing for Kraft Smooth.",
+    "pair":[["valencia-peanut-butter","Picard’s","jar","Ontario growing history","Made in Ontario"],["kraft-smooth","Kraft","jar","Peanut origin unknown","Processed in Québec"]]
+  },
+  {
+    "id":"honey","label":"Honey","question":"Which source narrows the honey’s origin to a single community?",
+    "choices":["BeeMaid","Both","Honey Onyx Apiary"],"answer":2,
+    "why":"Honey Onyx identifies its hives in Westwold, BC. BeeMaid describes Canadian honey without identifying an apiary for this tub.",
+    "pair":[["creamed-honey","BeeMaid","jar","Canada","Whipped"],["alfalfa-raw-honey","Honey Onyx","jar","Westwold, BC","Processing unspecified"]]
+  },
+  {
+    "id":"coffee","label":"Coffee","question":"Does roasting coffee in Québec mean the beans grew there?",
+    "choices":["No","Yes","Only for espresso"],"answer":0,
+    "why":"The Hortus listing names Laval for roasting and leaves bean origin open. The Level Ground listing names Peru for the beans. Buy BC eligibility can involve local processing.",
+    "pair":[["balanced-espresso","Hortus","bag","Bean origin unknown","Roasted in Laval"],["coffee-peru-single-origin","Level Ground","bag","Peruvian beans","Roasting site unspecified"]]
+  },
+  {
+    "id":"cheddar","label":"Cheddar","question":"Which cheese record explicitly identifies milk from PEI farms?",
+    "choices":["Bothwell Old Cheddar","Avonlea Clothbound Cheddar","Neither"],"answer":1,
+    "why":"COWS names PEI dairy farms. Bothwell describes Canadian milk supplied through Dairy Farmers of Manitoba. A supplier’s location alone cannot locate each farm.",
+    "pair":[["avonlea-cheddar","Avonlea","box","PEI milk","Maker based in Charlottetown"],["bothwell-old-cheddar","Bothwell","box","Canadian milk","Maker based in New Bothwell"]]
+  },
+  {
+    "id":"north","label":"Arctic materials","question":"What connects this yarn to these leather accessories?",
+    "choices":["Both use muskox material","The same workshop makes both","Both use wool"],"answer":0,
+    "why":"The yarn uses soft undercoat. The leather comes from hide. The sources name different northern communities or regions and leave individual workshop locations open.",
+    "pair":[["qiviut-yarn","Qiviut yarn","box","Muskox undercoat","Spun into yarn"],["muskox-leather","Accessories","box","Banks Island hides","Crafted into accessories"]]
+  },
+  {
+    "id":"clothing","label":"Winter clothing","question":"Which Canadian manufacturing statement tells you where every fibre originated?",
+    "choices":["Stanfield’s socks","The Langford parka","Neither"],"answer":2,
+    "why":"Both makers name Canada for manufacturing. A fibre percentage on socks tells you the blend. It cannot identify where the wool came from.",
+    "pair":[["stanfields-thermal-socks","Socks","box","Fibre origins unspecified","Made in Canada"],["langford-parka","Parka","box","Material origins unspecified","Made in Canada"]]
+  },
+  {
+    "id":"ownership","label":"Who owns it?","question":"Which source describes the business as Indigenous-owned?",
+    "choices":["Acadian Maple","The Yukon Soaps Company","Both"],"answer":1,
+    "why":"The soap company describes Indigenous ownership in Mayo. Acadian Maple records a 2019 acquisition by Authentic Seacoast. Ownership can change after publication.",
+    "pair":[["detli-soap","Detli Soap","box","Juniper and fireweed","Handcrafted"],["maple-leaf-bottle","Maple syrup","bottle","Nova Scotia sap source","Acadian Maple processes syrup"]]
+  }
+]

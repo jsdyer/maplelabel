@@ -6,11 +6,12 @@ from pathlib import Path
 import re
 import shutil
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode
 from xml.etree import ElementTree as ET
 
 from search_metadata import add_search_metadata
 from establishment_pages import publish_establishments
+from label_quiz import quiz
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://coolcode.ca/maplelabel/'
@@ -39,7 +40,7 @@ def by_id(rows):
 
 def validate(data, status):
     products = by_id(data['products'])
-    if {'label-guide','quebec-cheese-and-coffee'} & set(products):
+    if {'label-guide','label-quiz','quebec-cheese-and-coffee'} & set(products):
         raise ValueError('Product ID collides with an editorial route')
     rules = by_id(data['rules'])
     sources = by_id(data['sources'])
@@ -79,7 +80,7 @@ def info(label, value):
 
 
 def card(r, root):
-    location = r['province'] or 'Canada · province unspecified'
+    location = r['province'] or 'Canada · no single place selected'
     return f'''<article class="card"><div class="card-meta">{e(r["category"])} · {e(location)}</div>
 <h3>{a(root+profile_url(r),r["name"])}</h3><p class="maker">{e(r["brand"])}</p>
 <p><strong>{e(r["claim"])}</strong></p><p>{e(r["summary"])}</p></article>'''
@@ -120,10 +121,12 @@ def build(root=ROOT):
 
         def publish(path,title,heading,desc,body,home=False):
             prefix='../'*path.count('/') if path else './'
-            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
+            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
-            script = '<script type="module" src="./app.mjs?v=2"></script>' if home else ('<script type="module" src="../establishments.mjs?v=2"></script>' if path == 'establishments/' else '')
+            script = '<script type="module" src="./app.mjs?v=3"></script>' if home else ('<script type="module" src="../establishments.mjs?v=2"></script>' if path == 'establishments/' else '')
+            if path == 'records/label-quiz/':
+                script = '<script type="module" src="../../quiz.mjs"></script>'
             values={'TITLE':e(title)+' · Maple Label','DESC':e(desc),'PREFIX':prefix,'NAV':nav,'FOOTER':footer,'BODY':body,'HEADING':e(heading),'META':head,'INTRO':e(desc),'SCRIPT':script}
             html=template
             for k,v in values.items():html=html.replace('{{'+k+'}}',v)
@@ -151,19 +154,32 @@ def build(root=ROOT):
         if status['needs_review']:
             context+=f'<p class="notice">{len(status["needs_review"])} monitored source(s) need review after the {e(status["last_attempt"])} check. The previous reviewed records remain available.</p>'
         feature='<section class="comparison" id="starting-example"><h2>Two Québec labels, two different promises</h2><div class="pair">'+''.join(card(p,'./') for p in (first,second))+'</div>'+a('records/quebec-cheese-and-coffee/','Read the side-by-side findings','action')+'</section>'
-        filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Product or brand<input type="search" id="query" placeholder="Try ketchup, cheddar or socks"></label><label>Province linked to product<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><p id="count" role="status"></p><ul id="matches"></ul><button id="more" type="button" aria-controls="matches" hidden>Show all matches</button></div></section>
-<section id="comparison" hidden><h2>Compare origin evidence</h2><div id="pickers"><label>First product<select id="product"></select></label><label>Compare with<select id="compare"></select></label></div><div class="pair" id="comparison-cards"></div></section>'''
-        intro='Find out where a product’s ingredients came from, where it was made and what its origin claim actually covers.'
-        opening='<p class="opening-links">'+a('./records/quebec-cheese-and-coffee/','Compare OKA cheese and Laval-roasted coffee','action')+' '+a('./records/','Browse all '+str(len(products))+' records')+'</p>'
-        examples=[('frenchs-ketchup','canada-sauce-ketchup','Two ketchups'),('avonlea-cheddar','bothwell-old-cheddar','PEI and Manitoba cheddar'),('earths-own-oat-protein','oat-milk-plain','Two oat drinks')]
-        shortcuts=[a('./?product='+left+'&compare='+right+'#comparison',label) for left,right,label in examples if left in products and right in products]
-        if shortcuts:
-            filters=filters.replace('<form id="filters"', '<p>Try a comparison · '+' · '.join(shortcuts)+'</p><form id="filters"')
-        publish('',tool['task_label'],'Made in Canada finder',intro,opening+filters+feature+f'<p class="date">{summary}.</p>'+context,True)
+        filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Search the saved products<input type="search" id="query" placeholder="Try ketchup, cheddar or socks"></label><label>Province or territory<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><p id="count" role="status"></p><ul id="matches"></ul><button id="more" type="button" aria-controls="matches" hidden>Show all matches</button></div></section>
+<section id="comparison" hidden><h2>Compare origin evidence</h2><p id="pair-summary"></p><button id="another" type="button">Try another related pair</button> <a id="share-pair">Link to this comparison</a><div id="pickers"><label>First product<select id="product"></select></label><label>Compare with<select id="compare"></select></label></div><div class="pair" id="comparison-cards"></div></section>'''
+        questions=read(root/'web/data/questions.json')
+        quiz_path='records/label-quiz/'
+        publish(quiz_path,'Canadian product origin quiz with real examples','Can you trace these products?',
+                'Pick a pair and guess where the ingredients came from, where the product was made or who owns the business. Reveal the answer and check the original evidence.',
+                quiz(questions,products,sources,data['reviewed_at'])+context)
+        places=sorted({p['province'] for p in products.values() if p['province']})
+        intro=f'Explore {len(products)} selected products with Canadian connections. Follow a crop to the factory, compare two brands or check what a maple leaf on a package can tell you.'
+        opening=('<div class="invitation"><div><strong>Can you trace these two drinks?</strong>'
+                 '<span>One maker, two crops. Guess the origins and reveal the evidence.</span></div>'+
+                 a('./'+quiz_path,'Play the '+str(len(questions))+'-question quiz','action')+'</div>')
+        examples=[a('./?product='+q['pair'][0][0]+'&compare='+q['pair'][1][0]+'#comparison',q['label'])
+                  for q in questions]
+        filters=filters.replace('<form id="filters"', '<div class="shortcuts">'+''.join(examples[:5])+'</div><form id="filters"')
+        browse='<section id="by-place" hidden><h2>Explore by place</h2><p>A place can identify a supplier, processor, farm or company. Some products have connections to several places. The filter uses one directory location per product. Search the text to find other connections.</p>'
+        browse+='<div id="places" class="shortcuts">'+''.join(a('./?'+urlencode({'province':place})+'#finder',place+' · '+str(sum(p['province']==place for p in products.values()))) for place in places)+'</div></section>'
+        publish('',tool['task_label'],'Made in Canada finder',intro,opening+filters+browse+feature+
+                '<p class="opening-links">'+a('./records/','Browse all '+str(len(products))+' records')+
+                a('./establishments/','Look up a meat inspection number')+'</p>'+
+                f'<p class="date">{summary}. Search covers this curated collection. A missing product has no entry here. Filters and comparisons appear in shareable links.</p>'+context,True)
         groupings={}
         for r in products.values():groupings.setdefault(r['category'],[]).append(r)
         body='<p>'+a('../','Search and compare products','action')+'</p>'+a('label-guide/','Read the label definitions')
         body+=' · '+a('quebec-cheese-and-coffee/','Québec cheese and coffee compared')
+        body+=' · '+a('label-quiz/','Try the product origin quiz')
         for category,rows in sorted(groupings.items()):
             body+=f'<section><h2>{e(category)}</h2><div class="cards">'+''.join(card(row,'../') for row in rows)+'</div></section>'
         publish('records/','Canadian product-origin records by category','Product-origin records',f'Browse {len(products)} named products by category. Each record links to the producer or program that published the claim.',body+context)
@@ -191,7 +207,7 @@ def build(root=ROOT):
         publish('records/label-guide/','Product of Canada and Made in Canada label definitions','What Canadian origin labels mean','Food rules and non-food guidance use different tests. Provincial programs also set their own requirements.',definitions+context)
         for r in products.values():
             rule=rules[r['rule']]
-            body=f'<p class="origin-label">{e(r["claim"])}</p><p class="meta">{e(r["brand"])} · {e(r["category"])} · {e(r["province"] or "Canada · province unspecified")}</p>'
+            body=f'<p class="origin-label">{e(r["claim"])}</p><p class="meta">{e(r["brand"])} · {e(r["category"])} · {e(r["province"] or "Canada · no single place selected")}</p>'
             body+='<p class="date">Product reviewed '+e(r.get('reviewed_at',data['reviewed_at']))+'</p>'
             body+='<section><h2>What the sources establish</h2>'+field_list(r)+'</section>'
             body+=f'<section><h2>{e(rule["name"])}</h2><p>{e(rule["description"])}</p>{a("../label-guide/#"+rule["id"],"See how this label compares with other claims")}</section>'
@@ -201,6 +217,9 @@ def build(root=ROOT):
                 p=products[key]
                 body+=f'<li>{a("../"+key+"/",p["name"])}<span>{e(p["claim"])}</span>{a("../../?product="+r["id"]+"&compare="+key+"#comparison","Compare their evidence")}</li>'
             body+='</ul>'
+            for q in questions:
+                if any(item[0]==r['id'] for item in q['pair']):
+                    body+='<p>'+a('../label-quiz/#'+q['id'],'Try this pair in the quiz · '+q['label'])+'</p>'
             if r in (first,second):
                 body+='<p>'+a('../quebec-cheese-and-coffee/','Read both Québec labels side by side')+'</p>'
             body+='</section><p>'+a('../../?product='+r['id']+'#comparison','Open this product in the finder')+' · '+a('../','All product records')+'</p>'

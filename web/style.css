@@ -327,3 +327,47 @@ footer {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
 }
+
+/* Guided product pairs */
+.invitation {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:.6rem; background:#eef1e3; border-left:4px solid #456655;
+  padding:1rem; margin:1rem 0;
+}
+.invitation div {flex:1 1 22rem}
+.invitation span,.packs strong,.packs small {display:block}
+.shortcuts,.round-links,.choices {display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0}
+.shortcuts a,.round-links a {
+  background:#fff; border:1px solid #b9b9a4; border-radius:1rem;
+  padding:.35rem .75rem; text-decoration:none; font-size:.94rem;
+}
+.shortcuts a:hover,.round-links a:hover,.round-links a[aria-current] {background:#244a40;color:white}
+.round-links {max-width:52rem}
+.round {
+  max-width:50rem; border:1px solid var(--tan); background:white;
+  border-top:4px solid #a13629; padding:clamp(.8rem,3vw,2rem);
+  margin:1rem 0; scroll-margin:.7rem;
+}
+.number {font-size:.84rem; font-weight:700; text-transform:uppercase; color:#924331; letter-spacing:.09em; margin:0 0 .55rem}
+.round h2 {font-size:clamp(1.45rem,3vw,2rem)}
+.packs,.paths {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; text-align:center; margin:1rem 0}
+.packs>div,.paths>div {color:#184e4a;background:#e7f3ec;--tint:#97cdbc; padding:.7rem .35rem}
+.packs>div+div,.paths>div+div {color:#873821;background:#fff1df;--tint:#f2b473}
+.packs svg {display:block; margin:auto auto .25rem; width:min(8.25rem,100%)}
+.packs small {color:inherit}
+.paths span {display:block}
+.paths span+span::before {content:'↓';display:block;font-size:1.45rem}
+.choices button {flex:1 1 11rem}
+.choices button[aria-pressed=true] {outline:2px solid #184e4a;outline-offset:1px}
+.choices .correct {background:#184e4a;color:white}
+.feedback {font-weight:650}
+.round summary {cursor:pointer; font-weight:650;text-decoration:underline; padding:.5rem 0}
+.round .next {margin-top:.7rem}
+#share-pair {display:inline-block;margin:.7rem}
+#pair-summary {margin:.5rem 0}
+@media(max-width:600px) {
+  .invitation {padding:.7rem}
+  .shortcuts {gap:.3rem}
+  .shortcuts a {font-size:.86rem}
+  .choices button {flex-basis:100%}
+}
