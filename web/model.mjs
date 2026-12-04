@@ -1,6 +1,7 @@
 export function normal(value) {
   return (value || "")
     .toLocaleLowerCase("en-CA")
+    .replace(/[’']/g, "")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "");
 }
@@ -17,6 +18,9 @@ export function matching(products, filters, rules) {
         product.claim,
         rules.get(product.rule).name,
         product.summary,
+        product.inputs,
+        product.processing,
+        product.ownership,
       ].join(" "),
     );
     return (

@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from build import BASE, ROOT, build, validate
 from check_sources import checked, inspect
+from refresh_establishments import earlier_listings
 
 
 class Page(HTMLParser):
@@ -39,7 +40,8 @@ class Records(unittest.TestCase):
         build(self.root)
         site=self.root/'dist';urls={e[0].text for e in ET.parse(site/'sitemap.xml').getroot()}
         self.assertIn(BASE+'records/',urls)
-        establishments = json.loads((self.root/'web/data/establishments.json').read_text())['records']
+        directory = json.loads((self.root/'web/data/establishments.json').read_text())
+        establishments = directory['records'] + directory.get('earlier', [])
         self.assertEqual(len(urls), len(self.data['products']) + 4 + len({r['slug'] for r in establishments}))
         visited=set();queue=[BASE+'records/']
         while queue:
@@ -60,6 +62,13 @@ class Records(unittest.TestCase):
         self.assertIn('Aliments préparés au Québec',comparison)
         self.assertIn('roast',comparison.lower())
         self.assertIn('https://alimentsduquebec.com/',comparison)
+
+    def test_earlier_number_survives_refresh_until_it_returns(self):
+        row = {"slug":"051"}
+        earlier = earlier_listings({"retrieved":"2026-11-29","records":[row]},[])
+        self.assertEqual(earlier,[dict(row,last_seen="2026-11-29")])
+        self.assertEqual(earlier_listings({"earlier":earlier},[]),earlier)
+        self.assertEqual(earlier_listings({"earlier":earlier},[row]),[])
 
     def test_new_product_flows_into_live_choices_and_static_records(self):
         new=deepcopy(self.data['products'][0])

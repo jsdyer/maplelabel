@@ -3,13 +3,13 @@
 [Open the Made in Canada finder](https://coolcode.ca/maplelabel/) · [Browse the saved records](https://coolcode.ca/maplelabel/records/)
 
 <!-- coolcode:guide -->
-Compare OKA Original cheese with Hortus espresso roasted in Laval. One Québec mark documents where the main ingredients come from and the other documents processing. Each product record separates ingredient or material origin, manufacturing and company ownership, with a link to the original evidence.
+Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership.
 Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised.
 <!-- /coolcode:guide -->
 
 ## Refresh meat-establishment numbers
 
-Run `python3 scripts/refresh_establishments.py` to download the latest public CFIA CSV. Review the changes and run the existing tests and build before committing and publishing. This import is separate from the monthly product-source checks. The page shows the CFIA snapshot retrieval date and links to the current official list.
+Run `python3 scripts/refresh_establishments.py` to download the latest public CFIA CSV. Review the changes and run the existing tests and build before committing and publishing. This import is separate from the monthly product-source checks. The page shows the CFIA snapshot retrieval date and links to the current official list. Numbers missing from a later export retain their links as dated earlier listings. Absence alone gives no reason for the change.
 
 ## Where the records come from
 
@@ -19,7 +19,7 @@ The [side-by-side Québec example](https://coolcode.ca/maplelabel/records/quebec
 
 ## Expand or customize
 
-Edit `web/data/catalogue.json`. Add a unique product ID, the precise claim, its applicable rule, the classified province (null if unspecified), evidence in each supported field, and at least one real related record. Add named HTTPS sources and short text anchors supporting the claim. Each product’s first source identifies the product itself. A rule source explains the criteria. Preserve unknowns as JSON null. When an editor has actually checked the full edition, set its `reviewed_at` to the review date. Every valid record automatically appears in the filter menus, public directory, JSON download and native sitemap.
+Edit `web/data/catalogue.json`. Add a unique product ID, the precise claim, its applicable rule, the classified province (null if unspecified), evidence in each supported field, and at least one real related record. Add named HTTPS sources and short text anchors supporting the claim. Each product’s first source identifies the product itself. A rule source explains the criteria. Preserve unknowns as JSON null. Set a product’s optional `reviewed_at` for individual additions or later reviews. Older entries inherit the full catalogue date. The province filter describes a documented connection, which may be the company’s location. It does not guarantee the origin of every ingredient. When an editor has actually checked the full edition, set its `reviewed_at` to the review date. Every valid record automatically appears in the filter menus, public directory, JSON download and native sitemap.
 
 The checker is scheduled for the sixth of every month at 13:26 UTC. It can also be run manually. It checks selected text on program, official and producer pages, including image alternative text where a claim appears as a label. It detects missing or changed wording, without reinterpreting new claims or dates. Ontario Made records and eligibility currently require editorial review because the public site restricts automated requests. These sources are labelled editorial in each affected record. The product evidence review and the last successful automated check have separate dates.
 

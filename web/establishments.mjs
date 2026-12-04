@@ -1,7 +1,9 @@
+import { normal } from './model.mjs';
+
 export function matches(record, query) {
-  const value = query.trim().toLocaleLowerCase('en-CA');
+  const value = normal(query.trim());
   return [record.number, record.licensee, record.operator, record.city, record.province, record.address]
-    .some(field => String(field || '').toLocaleLowerCase('en-CA').includes(value));
+    .some(field => normal(String(field || '')).includes(value));
 }
 
 async function initialise() {
@@ -13,9 +15,14 @@ async function initialise() {
     const response = await fetch(new URL('./data/establishments.json', import.meta.url));
     if (!response.ok) throw new Error('Data unavailable');
     const data = await response.json();
+    const rows = [...data.records, ...(data.earlier || [])];
     function render() {
-      const hits = data.records.filter(record => matches(record, input.value));
-      status.textContent = `${hits.length} matching establishment records. Showing up to 40.`;
+      const exact = normal(input.value.trim());
+      const hits = rows.filter(record => matches(record, input.value))
+        .sort((a,b) => Number(normal(b.number) === exact) - Number(normal(a.number) === exact));
+      status.textContent = hits.length === 0 ? 'No match in this snapshot. Try fewer letters or check the current CFIA list.'
+        : hits.length > 40 ? `Showing the first 40 of ${hits.length} records. Type more to narrow the list.`
+        : `${hits.length} matching record${hits.length === 1 ? '' : 's'}.`;
       results.replaceChildren();
       for (const record of hits.slice(0, 40)) {
         const item = document.createElement('li');
@@ -24,6 +31,7 @@ async function initialise() {
         link.textContent = `${record.number} · ${record.operator || record.licensee}`;
         const place = document.createElement('span');
         place.textContent = ` — ${[record.city, record.province].filter(Boolean).join(', ')}`;
+        if (record.last_seen) place.textContent += ' (earlier listing only)';
         item.append(link, place);
         results.append(item);
       }

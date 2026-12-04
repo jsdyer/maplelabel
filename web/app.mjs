@@ -21,14 +21,15 @@ function unique(rows, field) {
   );
 }
 async function boot() {
-  const response = await fetch("./data/catalogue.json");
+  const response = await fetch("./data/catalogue.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Catalogue unavailable");
   const { products, rules: ruleList } = await response.json();
   const rules = new Map(ruleList.map((r) => [r.id, r]));
   const byId = new Map(products.map((p) => [p.id, p]));
   const query = new URLSearchParams(location.search);
   const [first, second] = selection(products, query);
-  const listings = products.map((p) => [p.id, p.name + " · " + p.brand]);
+  const listings = products.map((p) => [p.id, p.name + " · " + p.brand])
+    .sort((a, b) => a[1].localeCompare(b[1], "en-CA"));
   options("province", [
     ["", "All provinces"],
     ...unique(products, "province").map((s) => [s, s]),
@@ -113,13 +114,18 @@ async function boot() {
     url.searchParams.set("compare", $("compare").value);
     history.replaceState(null, "", url);
   }
+  const limit = 6;
+  let expanded = false;
   function showResults() {
     const hits = matching(products, state(), rules);
     $("count").textContent = hits.length
       ? hits.length + " of " + products.length + " product records"
       : "No matching products. Clear a filter or try another name.";
+    $("more").hidden = hits.length <= limit;
+    $("more").textContent = expanded ? "Show fewer" : "Show all " + hits.length + " matches";
+    $("more").setAttribute("aria-expanded", String(expanded));
     $("matches").replaceChildren(
-      ...hits.map((p) => {
+      ...(expanded ? hits : hits.slice(0, limit)).map((p) => {
         const row = node("li"),
           main = node("div"),
           select = node("button", "Compare"),
@@ -129,7 +135,7 @@ async function boot() {
         select.setAttribute("aria-label", "Compare " + p.name);
         select.addEventListener("click", () => {
           $("product").value = p.id;
-          drawCards();
+          drawCards(p.related[0]);
           address();
           $("comparison").scrollIntoView({ block: "start" });
           $("product").focus({ preventScroll: true });
@@ -139,13 +145,22 @@ async function boot() {
       }),
     );
   }
+  $("more").addEventListener("click", () => {
+    expanded = !expanded;
+    showResults();
+    $("matches").querySelectorAll("a")[expanded ? limit : 0]?.focus();
+  });
   $("filters").addEventListener("input", () => {
+    expanded = false;
     showResults();
     address();
   });
   $("filters").addEventListener("submit", (e) => e.preventDefault());
   $("filters").addEventListener("reset", () => {
+    expanded = false;
     queueMicrotask(() => {
+      $("query").value = "";
+      for (const id of ["province", "category", "rule"]) $(id).value = "";
       showResults();
       address();
     });

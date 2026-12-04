@@ -61,6 +61,7 @@ def validate(data, status):
         if rule['source'] and rule['source'] not in sources:
             raise ValueError('A rule has no supporting source')
     for r in products.values():
+        date.fromisoformat(r.get('reviewed_at', data['reviewed_at']))
         if not all(str(r.get(key) or '').strip() for key in ('name','brand','category','claim','summary')):
             raise ValueError('Incomplete product identification')
         if r['rule'] not in rules or not r['sources'] or not set(r['sources']).issubset(sources):
@@ -122,7 +123,7 @@ def build(root=ROOT):
             nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
-            script = '<script type="module" src="./app.mjs"></script>' if home else ('<script type="module" src="../establishments.mjs"></script>' if path == 'establishments/' else '')
+            script = '<script type="module" src="./app.mjs?v=2"></script>' if home else ('<script type="module" src="../establishments.mjs?v=2"></script>' if path == 'establishments/' else '')
             values={'TITLE':e(title)+' · Maple Label','DESC':e(desc),'PREFIX':prefix,'NAV':nav,'FOOTER':footer,'BODY':body,'HEADING':e(heading),'META':head,'INTRO':e(desc),'SCRIPT':script}
             html=template
             for k,v in values.items():html=html.replace('{{'+k+'}}',v)
@@ -143,16 +144,21 @@ def build(root=ROOT):
             return '<dl class="facts">'+''.join(info(label,r[key]) for key,label in FIELDS)+'</dl>'
 
         dataset_date=e(data['reviewed_at'])
-        summary=f'{len(products)} product records · Evidence reviewed {dataset_date}'
+        latest=e(max(r.get('reviewed_at', data['reviewed_at']) for r in products.values()))
+        summary=f'{len(products)} product records · Latest product review {latest}'
         checked=e(status['checked_at']) if status.get('checked_at') else 'awaiting a complete check'
-        context=f'<p class="date">Evidence reviewed {dataset_date}. Last successful automated check of monitored wording: {checked}. Sources marked editorial are revisited separately.</p>'
+        context=f'<p class="date">Last full catalogue review {dataset_date}. Last successful automated check of monitored wording: {checked}. Sources marked editorial are revisited separately.</p>'
         if status['needs_review']:
             context+=f'<p class="notice">{len(status["needs_review"])} monitored source(s) need review after the {e(status["last_attempt"])} check. The previous reviewed records remain available.</p>'
         feature='<section class="comparison" id="starting-example"><h2>Two Québec labels, two different promises</h2><div class="pair">'+''.join(card(p,'./') for p in (first,second))+'</div>'+a('records/quebec-cheese-and-coffee/','Read the side-by-side findings','action')+'</section>'
-        filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Product or brand<input type="search" id="query" placeholder="Try apple juice, maple or Rogers"></label><label>Province<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><p id="count" role="status"></p><ul id="matches"></ul></div></section>
+        filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Product or brand<input type="search" id="query" placeholder="Try ketchup, cheddar or socks"></label><label>Province linked to product<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><p id="count" role="status"></p><ul id="matches"></ul><button id="more" type="button" aria-controls="matches" hidden>Show all matches</button></div></section>
 <section id="comparison" hidden><h2>Compare origin evidence</h2><div id="pickers"><label>First product<select id="product"></select></label><label>Compare with<select id="compare"></select></label></div><div class="pair" id="comparison-cards"></div></section>'''
         intro='Find out where a product’s ingredients came from, where it was made and what its origin claim actually covers.'
         opening='<p class="opening-links">'+a('./records/quebec-cheese-and-coffee/','Compare OKA cheese and Laval-roasted coffee','action')+' '+a('./records/','Browse all '+str(len(products))+' records')+'</p>'
+        examples=[('frenchs-ketchup','canada-sauce-ketchup','Two ketchups'),('avonlea-cheddar','bothwell-old-cheddar','PEI and Manitoba cheddar'),('earths-own-oat-protein','oat-milk-plain','Two oat drinks')]
+        shortcuts=[a('./?product='+left+'&compare='+right+'#comparison',label) for left,right,label in examples if left in products and right in products]
+        if shortcuts:
+            filters=filters.replace('<form id="filters"', '<p>Try a comparison · '+' · '.join(shortcuts)+'</p><form id="filters"')
         publish('',tool['task_label'],'Made in Canada finder',intro,opening+filters+feature+f'<p class="date">{summary}.</p>'+context,True)
         groupings={}
         for r in products.values():groupings.setdefault(r['category'],[]).append(r)
@@ -186,6 +192,7 @@ def build(root=ROOT):
         for r in products.values():
             rule=rules[r['rule']]
             body=f'<p class="origin-label">{e(r["claim"])}</p><p class="meta">{e(r["brand"])} · {e(r["category"])} · {e(r["province"] or "Canada · province unspecified")}</p>'
+            body+='<p class="date">Product reviewed '+e(r.get('reviewed_at',data['reviewed_at']))+'</p>'
             body+='<section><h2>What the sources establish</h2>'+field_list(r)+'</section>'
             body+=f'<section><h2>{e(rule["name"])}</h2><p>{e(rule["description"])}</p>{a("../label-guide/#"+rule["id"],"See how this label compares with other claims")}</section>'
             body+='<section><h2>Read the source evidence</h2>'+links(r,sources,status)+context+'</section>'

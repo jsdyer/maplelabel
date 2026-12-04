@@ -16,6 +16,13 @@ URL = "https://apps.inspection.canada.ca/webapps/MeatList/Home/GetAllOperators"
 SOURCE = "https://apps.inspection.canada.ca/webapps/MeatList/?lang=en"
 
 
+def earlier_listings(previous, records):
+    """Keep old links readable when a number drops out of the current file."""
+    current = {r["slug"] for r in records}
+    prior = [dict(r, last_seen=previous["retrieved"]) for r in previous.get("records", [])]
+    return [r for r in previous.get("earlier", []) + prior if r["slug"] not in current]
+
+
 def refresh(path=None):
     if path:
         raw = Path(path).read_bytes()
@@ -43,9 +50,12 @@ def refresh(path=None):
         raise ValueError("CFIA CSV is unexpectedly small; previous snapshot was kept")
     target = ROOT / "web/data/establishments.json"
     payload = {"source": SOURCE, "retrieved": datetime.now(timezone.utc).date().isoformat(), "records": records}
+    previous = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    payload["earlier"] = earlier_listings(previous, records)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=target.parent, delete=False) as handle:
         json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
         temporary = Path(handle.name)
+    temporary.chmod(0o644)
     temporary.replace(target)
     print(f"Saved {len(records)} CFIA establishment records")
 

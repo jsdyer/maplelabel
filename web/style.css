@@ -17,6 +17,7 @@
 }
 body {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 main,
 nav,
@@ -144,6 +145,7 @@ p {
   gap: 0.7rem 0.9rem;
 }
 label {
+  min-width: 0;
   display: block;
   font-size: 0.88rem;
   font-weight: bold;
@@ -259,7 +261,7 @@ button:hover {
 }
 #matches button {
   padding: 0.31rem 0.65rem;
-  min-height: 2.3rem;
+  min-height: 2.75rem;
 }
 #results {
   max-width: 52rem;

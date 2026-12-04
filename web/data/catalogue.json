@@ -213,6 +213,599 @@
         "roustan-hockey-sticks",
         "steel-cut-oat-blend"
       ]
+    },
+    {
+      "id": "canada-sauce-ketchup",
+      "name": "Ketchup",
+      "brand": "Canada Sauce",
+      "province": "Quebec",
+      "category": "Condiments",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Canada Sauce Ketchup covers processing. The listing leaves the origin of the tomatoes open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "ketchup",
+        "qc"
+      ],
+      "related": [
+        "frenchs-ketchup"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "kraft-smooth",
+      "name": "Smooth Peanut Butter",
+      "brand": "Kraft",
+      "province": "Quebec",
+      "category": "Pantry",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Kraft Smooth Peanut Butter covers processing. The listing leaves the origin of the peanuts open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "kraft",
+        "qc"
+      ],
+      "related": [
+        "alfalfa-raw-honey"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "lesters-smoked-meat",
+      "name": "Sliced Smoked Meat, 170 g",
+      "brand": "Lesters",
+      "province": "Quebec",
+      "category": "Meat",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Lesters Sliced Smoked Meat, 170 g covers processing. The listing leaves the origin of the beef open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "qc1",
+        "qc"
+      ],
+      "related": [
+        "lesters-wieners"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "lesters-wieners",
+      "name": "Original Wieners, 3 kg",
+      "brand": "Lesters",
+      "province": "Quebec",
+      "category": "Meat",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Lesters Original Wieners, 3 kg covers processing. The listing leaves the origin of the meat open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "qc2",
+        "qc"
+      ],
+      "related": [
+        "lesters-smoked-meat"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "earths-own-oat-protein",
+      "name": "Oat Protein Original, 1.75 L",
+      "brand": "Earth’s Own",
+      "province": "Quebec",
+      "category": "Drinks",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Earth’s Own Oat Protein Original, 1.75 L covers processing. The listing leaves the origin of the oats and soy open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "qc3",
+        "qc"
+      ],
+      "related": [
+        "oat-milk-plain"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "nutrifrance-maple-muffin",
+      "name": "Maple Syrup Muffin (1911)",
+      "brand": "Nutrifrance",
+      "province": "Quebec",
+      "category": "Bakery",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Nutrifrance Maple Syrup Muffin (1911) covers processing. The listing leaves the origin of the syrup open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "qc4",
+        "qc"
+      ],
+      "related": [
+        "maple-leaf-bottle"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "applesnax-puree",
+      "name": "Unsweetened Aseptic Apple Purée",
+      "brand": "Applesnax",
+      "province": "Quebec",
+      "category": "Pantry",
+      "rule": "qc-prepared",
+      "claim": "Aliments préparés au Québec",
+      "summary": "The Québec mark on Applesnax Unsweetened Aseptic Apple Purée covers processing. The listing leaves the origin of the apples open.",
+      "inputs": null,
+      "processing": "Processed entirely in Québec under this program.",
+      "ownership": null,
+      "sources": [
+        "qc5",
+        "qc"
+      ],
+      "related": [
+        "cold-pressed-juice-pure-bc-apple"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "alfalfa-raw-honey",
+      "name": "Alfalfa Raw Honey",
+      "brand": "Honey Onyx Apiary",
+      "province": "British Columbia",
+      "category": "Pantry",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "Honey Onyx identifies the fields in Westwold, BC, where its bees make this honey.",
+      "inputs": "From the apiary’s hives in Westwold, BC.",
+      "processing": null,
+      "ownership": "The apiary describes itself as family-owned.",
+      "sources": [
+        "alfalfa-raw-honey",
+        "bc"
+      ],
+      "related": [
+        "maple-leaf-bottle"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "juice-100-pure-cranberry",
+      "name": "Pure Cranberry Juice",
+      "brand": "THE BOG Riverside Cranberry Farm",
+      "province": "British Columbia",
+      "category": "Drinks",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "The Langley farm says it presses its own BC cranberries for this juice.",
+      "inputs": "BC cranberries grown by the farm.",
+      "processing": "Cold-pressed. The listing gives no separate pressing address.",
+      "ownership": "The farm describes itself as family-owned and managed.",
+      "sources": [
+        "juice-100-pure-cranberry",
+        "bc"
+      ],
+      "related": [
+        "cold-pressed-juice-pure-bc-apple"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "cold-pressed-juice-pure-bc-apple",
+      "name": "Pure BC Apple Juice",
+      "brand": "Chasers Fresh Juice",
+      "province": "British Columbia",
+      "category": "Drinks",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "Chasers describes a BC apple juice and names Abbotsford as its manufacturing base.",
+      "inputs": "Listed as 100% BC apple juice.",
+      "processing": "Cold-pressed by a manufacturer based in Abbotsford, BC.",
+      "ownership": null,
+      "sources": [
+        "cold-pressed-juice-pure-bc-apple",
+        "bc"
+      ],
+      "related": [
+        "salish-apple-juice",
+        "applesnax-puree"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "tea-organic-barley",
+      "name": "Mo’mugi Organic Barley Tea",
+      "brand": "Canadian Barley Tea",
+      "province": "British Columbia",
+      "category": "Drinks",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "The sisters behind mo’mugi name both the grain’s province and the town where they roast and pack it.",
+      "inputs": "Organic barley grown in BC.",
+      "processing": "Roasted and hand-packed in Salmon Arm, BC.",
+      "ownership": null,
+      "sources": [
+        "tea-organic-barley",
+        "bc"
+      ],
+      "related": [
+        "coffee-peru-single-origin"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "coffee-peru-single-origin",
+      "name": "Peru Single Origin Coffee",
+      "brand": "Level Ground Coffee Roasters",
+      "province": "British Columbia",
+      "category": "Drinks",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "A Peru single-origin coffee appears in Buy BC. The roaster is based in Saanichton, BC.",
+      "inputs": "The listing identifies Peru as the single origin.",
+      "processing": "Medium roast. The directory gives the roaster’s address without naming a separate roasting site.",
+      "ownership": null,
+      "sources": [
+        "coffee-peru-single-origin",
+        "bc"
+      ],
+      "related": [
+        "balanced-espresso",
+        "tea-organic-barley"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "oat-milk-plain",
+      "name": "Plain Oat Milk",
+      "brand": "Plant Veda",
+      "province": "British Columbia",
+      "category": "Drinks",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "Plant Veda gives a country for the oats in its plain oat milk. The listing leaves the growing province unspecified.",
+      "inputs": "Canadian oats.",
+      "processing": null,
+      "ownership": null,
+      "sources": [
+        "oat-milk-plain",
+        "bc"
+      ],
+      "related": [
+        "earths-own-oat-protein",
+        "steel-cut-oat-blend"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "chocolate-covered-blueberries-dark",
+      "name": "Dark Chocolate Covered Blueberries",
+      "brand": "Falconglen Organic Farms",
+      "province": "British Columbia",
+      "category": "Snacks",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "A Langley blueberry farm lists this snack. The entry leaves the chocolate’s origin open.",
+      "inputs": "Organic blueberries and dark chocolate. Individual sourcing locations are unspecified.",
+      "processing": "The berries are freeze-dried and coated. No processing site is named.",
+      "ownership": null,
+      "sources": [
+        "chocolate-covered-blueberries-dark",
+        "bc"
+      ],
+      "related": [
+        "blueberries-iqf-cultivated"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "blueberries-iqf-cultivated",
+      "name": "Frozen Cultivated Blueberries",
+      "brand": "Blueridge Produce",
+      "province": "British Columbia",
+      "category": "Fruit",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "Blueridge describes its BC berry range. IQF means the berries are individually quick frozen.",
+      "inputs": "The supplier describes BC-grown berries without identifying a farm for this pack.",
+      "processing": null,
+      "ownership": null,
+      "sources": [
+        "blueberries-iqf-cultivated",
+        "bc"
+      ],
+      "related": [
+        "chocolate-covered-blueberries-dark"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "apples-ambrosia-2",
+      "name": "Ambrosia Apples",
+      "brand": "Sandher Fruit Packers",
+      "province": "British Columbia",
+      "category": "Fruit",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "Sandher lists Ambrosia apples and describes its family orchards. The Kelowna packing address alone cannot identify an individual orchard.",
+      "inputs": "The grower describes its own orchards. No specific orchard is named.",
+      "processing": "The fruit packer is based in Kelowna, BC.",
+      "ownership": null,
+      "sources": [
+        "apples-ambrosia-2",
+        "bc"
+      ],
+      "related": [
+        "cold-pressed-juice-pure-bc-apple"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "tomatoes-campari",
+      "name": "Campari Tomatoes",
+      "brand": "Windset Farms",
+      "province": "British Columbia",
+      "category": "Fruit",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "Windset describes greenhouse tomatoes and lists a Delta office address. Check the pack for the growing location.",
+      "inputs": "Greenhouse-grown. The product entry gives no individual greenhouse address.",
+      "processing": null,
+      "ownership": null,
+      "sources": [
+        "tomatoes-campari",
+        "bc"
+      ],
+      "related": [
+        "frenchs-ketchup"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "gold-pouch-of-wild-smoked-sockeye-salmon",
+      "name": "Wild Smoked Sockeye Salmon, Gold Pouch",
+      "brand": "SeaChange Seafoods",
+      "province": "British Columbia",
+      "category": "Seafood",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "SeaChange lists wild smoked sockeye. Its Heriot Bay contact address cannot identify the fishing grounds.",
+      "inputs": "Wild sockeye salmon. No specific catch area is given.",
+      "processing": "Smoked and packed in a pouch.",
+      "ownership": null,
+      "sources": [
+        "gold-pouch-of-wild-smoked-sockeye-salmon",
+        "bc"
+      ],
+      "related": [
+        "salmon-wild-pacific-pink-canned"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "salmon-wild-pacific-pink-canned",
+      "name": "Canned Wild Pacific Pink Salmon",
+      "brand": "St. Jean’s Cannery and Smokehouse",
+      "province": "British Columbia",
+      "category": "Seafood",
+      "rule": "bc",
+      "claim": "Buy BC",
+      "summary": "The Nanaimo cannery names the species and describes an ownership change in 2015. The entry gives no precise harvest location.",
+      "inputs": "Wild Pacific pink salmon.",
+      "processing": "Canned. The company lists Nanaimo, BC.",
+      "ownership": "The company reports a transfer to Nuu-chah-nulth ownership in 2015. This is a historical statement.",
+      "sources": [
+        "salmon-wild-pacific-pink-canned",
+        "bc"
+      ],
+      "related": [
+        "gold-pouch-of-wild-smoked-sockeye-salmon"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "frenchs-ketchup",
+      "name": "Original Tomato Ketchup",
+      "brand": "French’s",
+      "province": "Ontario",
+      "category": "Condiments",
+      "rule": "local",
+      "claim": "Canadian tomatoes, prepared in Canada",
+      "summary": "French’s identifies the tomatoes as Canadian and names Leamington and London, Ontario, in its account of growers and jobs.",
+      "inputs": "All tomatoes are Canadian according to French’s. Other ingredients may have different origins.",
+      "processing": "Prepared in Canada.",
+      "ownership": null,
+      "sources": [
+        "french"
+      ],
+      "related": [
+        "canada-sauce-ketchup"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "avonlea-cheddar",
+      "name": "Avonlea Clothbound Cheddar",
+      "brand": "COWS Creamery",
+      "province": "Prince Edward Island",
+      "category": "Dairy",
+      "rule": "local",
+      "claim": "PEI milk and cheesemaking",
+      "summary": "The recipe comes from Scotland’s Orkney Islands. The milk and cheesemaking are from PEI.",
+      "inputs": "Milk from PEI dairy farms.",
+      "processing": "COWS identifies Charlottetown, PEI, as its production base.",
+      "ownership": "The creamery is a division of COWS Inc.",
+      "sources": [
+        "avon",
+        "cows"
+      ],
+      "related": [
+        "bothwell-old-cheddar",
+        "oka-original"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "bothwell-old-cheddar",
+      "name": "Old Cheddar",
+      "brand": "Bothwell Cheese",
+      "province": "Manitoba",
+      "category": "Dairy",
+      "rule": "local",
+      "claim": "Canadian milk",
+      "summary": "Bothwell names New Bothwell, Manitoba, and describes the local milk supply for its cheese.",
+      "inputs": "Canadian milk supplied through Dairy Farmers of Manitoba.",
+      "processing": "The cheesemaker identifies New Bothwell, Manitoba, as its production base.",
+      "ownership": null,
+      "sources": [
+        "cheddar",
+        "both"
+      ],
+      "related": [
+        "avonlea-cheddar",
+        "oka-original"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "chapmans-vanilla",
+      "name": "Vanilla Ice Cream, 2 L box",
+      "brand": "Chapman’s",
+      "province": null,
+      "category": "Dairy",
+      "rule": "local",
+      "claim": "Canadian milk",
+      "summary": "Chapman’s identifies the milk in this vanilla ice cream as Canadian. That claim leaves the origin of the vanilla flavour open.",
+      "inputs": "Canadian milk.",
+      "processing": null,
+      "ownership": null,
+      "sources": [
+        "ice"
+      ],
+      "related": [
+        "bothwell-old-cheddar"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "storm-chips",
+      "name": "Storm Chips",
+      "brand": "Covered Bridge",
+      "province": "New Brunswick",
+      "category": "Snacks",
+      "rule": "local",
+      "claim": "New Brunswick potato farms",
+      "summary": "The four-flavour mix includes dill and ketchup. Covered Bridge describes its potato farms in the Saint John River Valley.",
+      "inputs": "The company grows dark russets in New Brunswick. The source does not trace a particular bag or every seasoning.",
+      "processing": null,
+      "ownership": "Covered Bridge describes a family business in Hartland, NB.",
+      "sources": [
+        "chips",
+        "chipstory"
+      ],
+      "related": [
+        "sea-salt-chips"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "sea-salt-chips",
+      "name": "Sea Salt Potato Chips",
+      "brand": "Covered Bridge",
+      "province": "New Brunswick",
+      "category": "Snacks",
+      "rule": "local",
+      "claim": "New Brunswick potato farms",
+      "summary": "The ingredient list also names canola oil and sea salt. Covered Bridge describes its potato farms in the Saint John River Valley.",
+      "inputs": "The company grows dark russets in New Brunswick. The source does not trace a particular bag or every seasoning.",
+      "processing": null,
+      "ownership": "Covered Bridge describes a family business in Hartland, NB.",
+      "sources": [
+        "chips",
+        "chipstory"
+      ],
+      "related": [
+        "storm-chips"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "dill-mustard",
+      "name": "Savoury Dill Pickle Mustard",
+      "brand": "Gravelbourg Mustard",
+      "province": "Saskatchewan",
+      "category": "Condiments",
+      "rule": "local",
+      "claim": "Produced in Saskatchewan",
+      "summary": "Gravelbourg lists Savoury Dill Pickle Mustard among its Saskatchewan-made mustards. The producer describes locally grown seed across its range.",
+      "inputs": "The maker describes local mustard seed. Other ingredient origins are unspecified.",
+      "processing": "Produced in Saskatchewan.",
+      "ownership": "The maker describes the business as locally owned.",
+      "sources": [
+        "mustardlist",
+        "mustard"
+      ],
+      "related": [
+        "german-mustard",
+        "frenchs-ketchup"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "german-mustard",
+      "name": "German Style Gourmet Mustard",
+      "brand": "Gravelbourg Mustard",
+      "province": "Saskatchewan",
+      "category": "Condiments",
+      "rule": "local",
+      "claim": "Produced in Saskatchewan",
+      "summary": "Gravelbourg lists German Style Gourmet Mustard among its Saskatchewan-made mustards. The producer describes locally grown seed across its range.",
+      "inputs": "The maker describes local mustard seed. Other ingredient origins are unspecified.",
+      "processing": "Produced in Saskatchewan.",
+      "ownership": "The maker describes the business as locally owned.",
+      "sources": [
+        "mustardlist",
+        "mustard"
+      ],
+      "related": [
+        "dill-mustard",
+        "frenchs-ketchup"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "stanfields-thermal-socks",
+      "name": "Thermal Wool Blend Socks, 3 pack",
+      "brand": "Stanfield’s",
+      "province": "Nova Scotia",
+      "category": "Clothing",
+      "rule": "local",
+      "claim": "Maker states “Made in Canada”",
+      "summary": "Stanfield’s identifies Canadian manufacturing for this three-pack. The fibre percentages describe composition and leave the sourcing countries open.",
+      "inputs": "Half wool and half nylon. Fibre origins unspecified.",
+      "processing": "The maker says Canada. Its Truro connection does not establish the factory for this pack.",
+      "ownership": null,
+      "sources": [
+        "socks"
+      ],
+      "related": [
+        "veritas-block-plane",
+        "roustan-hockey-sticks"
+      ],
+      "reviewed_at": "2026-12-04"
     }
   ],
   "rules": [
@@ -492,6 +1085,345 @@
       ],
       "reviewed_at": "2026-12-03",
       "review_note": "The publisher’s automated access check returned HTTP 429."
+    },
+    {
+      "id": "ketchup",
+      "name": "Aliments du Québec · Canada Sauce Ketchup",
+      "url": "https://alimentsduquebec.com/en/certified-products/seasonings-sauces-and-condiments/ketchup",
+      "mode": "scheduled",
+      "anchors": [
+        "Canada sauce Ketchup Condiments",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "kraft",
+      "name": "Aliments du Québec · Kraft Smooth Peanut Butter",
+      "url": "https://alimentsduquebec.com/en/certified-products/sweets-and-candies/kraft-smooth-peanut-butter",
+      "mode": "scheduled",
+      "anchors": [
+        "Kraft smooth peanut butter",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qc1",
+      "name": "Aliments du Québec · Lesters Sliced Smoked Meat, 170 g",
+      "url": "https://alimentsduquebec.com/en/certified-products/meats/sliced-smoked-meat-170g",
+      "mode": "scheduled",
+      "anchors": [
+        "Lesters Sliced Smoked Meat 170g",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qc2",
+      "name": "Aliments du Québec · Lesters Original Wieners, 3 kg",
+      "url": "https://alimentsduquebec.com/en/certified-products/meats/wieners-original",
+      "mode": "scheduled",
+      "anchors": [
+        "Wieners original 3kg",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qc3",
+      "name": "Aliments du Québec · Earth’s Own Oat Protein Original, 1.75 L",
+      "url": "https://alimentsduquebec.com/en/certified-products/beverages/oat-protein-original-1-75l-esl",
+      "mode": "scheduled",
+      "anchors": [
+        "Oat Protein Original 1.75L ESL",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qc4",
+      "name": "Aliments du Québec · Nutrifrance Maple Syrup Muffin (1911)",
+      "url": "https://alimentsduquebec.com/en/certified-products/bakery-pastry-shop-and-desserts/maple-syrup-muffin-1911",
+      "mode": "scheduled",
+      "anchors": [
+        "Nutrifrance Maple Syrup Muffin",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "qc5",
+      "name": "Aliments du Québec · Applesnax Unsweetened Aseptic Apple Purée",
+      "url": "https://alimentsduquebec.com/en/certified-products/fruits-and-vegetables/applesnax-unsweetened-aseptic-apple-puree",
+      "mode": "scheduled",
+      "anchors": [
+        "UNSWEETENED ASEPTIC APPLE PUREE",
+        "Aliments préparés au Québec"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "alfalfa-raw-honey",
+      "name": "Buy BC · Honey Onyx Apiary Alfalfa Raw Honey",
+      "url": "https://buybc.gov.bc.ca/product/alfalfa-raw-honey/",
+      "mode": "scheduled",
+      "anchors": [
+        "Honey Onyx Apiary",
+        "fields of Westwold"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "juice-100-pure-cranberry",
+      "name": "Buy BC · THE BOG Riverside Cranberry Farm Pure Cranberry Juice",
+      "url": "https://buybc.gov.bc.ca/product/juice-100-pure-cranberry/",
+      "mode": "scheduled",
+      "anchors": [
+        "THE BOG Riverside Cranberry Farm",
+        "farm-grown B.C. cranberries"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "cold-pressed-juice-pure-bc-apple",
+      "name": "Buy BC · Chasers Fresh Juice Pure BC Apple Juice",
+      "url": "https://buybc.gov.bc.ca/product/cold-pressed-juice-pure-bc-apple/",
+      "mode": "scheduled",
+      "anchors": [
+        "Chasers Fresh Juice",
+        "Pure 100% BC Apple Juice"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "tea-organic-barley",
+      "name": "Buy BC · Canadian Barley Tea Mo’mugi Organic Barley Tea",
+      "url": "https://buybc.gov.bc.ca/product/tea-organic-barley/",
+      "mode": "scheduled",
+      "anchors": [
+        "Canadian Barley Tea",
+        "hand-pack mo’mugi in Salmon Arm",
+        "organic BC barley"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "coffee-peru-single-origin",
+      "name": "Buy BC · Level Ground Coffee Roasters Peru Single Origin Coffee",
+      "url": "https://buybc.gov.bc.ca/product/coffee-peru-single-origin/",
+      "mode": "scheduled",
+      "anchors": [
+        "Level Ground Coffee Roasters",
+        "Peru Single Origin",
+        "Saanichton"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "oat-milk-plain",
+      "name": "Buy BC · Plant Veda Plain Oat Milk",
+      "url": "https://buybc.gov.bc.ca/product/oat-milk-plain/",
+      "mode": "scheduled",
+      "anchors": [
+        "Plant Veda",
+        "Made with Canadian Gluten free oats"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "chocolate-covered-blueberries-dark",
+      "name": "Buy BC · Falconglen Organic Farms Dark Chocolate Covered Blueberries",
+      "url": "https://buybc.gov.bc.ca/product/chocolate-covered-blueberries-dark/",
+      "mode": "scheduled",
+      "anchors": [
+        "Falconglen Organic Farms",
+        "freeze-dried organic blueberries"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "blueberries-iqf-cultivated",
+      "name": "Buy BC · Blueridge Produce Frozen Cultivated Blueberries",
+      "url": "https://buybc.gov.bc.ca/product/blueberries-iqf-cultivated/",
+      "mode": "scheduled",
+      "anchors": [
+        "Blueridge Produce",
+        "IQF Cultivated",
+        "produced in British Columbia"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "apples-ambrosia-2",
+      "name": "Buy BC · Sandher Fruit Packers Ambrosia Apples",
+      "url": "https://buybc.gov.bc.ca/product/apples-ambrosia-2/",
+      "mode": "scheduled",
+      "anchors": [
+        "Sandher Fruit Packers",
+        "Apples: Ambrosia",
+        "family-owned orchards"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "tomatoes-campari",
+      "name": "Buy BC · Windset Farms Campari Tomatoes",
+      "url": "https://buybc.gov.bc.ca/product/tomatoes-campari/",
+      "mode": "scheduled",
+      "anchors": [
+        "Windset Farms",
+        "Greenhouse-grown cocktail tomatoes"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "gold-pouch-of-wild-smoked-sockeye-salmon",
+      "name": "Buy BC · SeaChange Seafoods Wild Smoked Sockeye Salmon, Gold Pouch",
+      "url": "https://buybc.gov.bc.ca/product/gold-pouch-of-wild-smoked-sockeye-salmon/",
+      "mode": "scheduled",
+      "anchors": [
+        "SeaChange Seafoods",
+        "Simply smoked sockeye salmon"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "salmon-wild-pacific-pink-canned",
+      "name": "Buy BC · St. Jean’s Cannery and Smokehouse Canned Wild Pacific Pink Salmon",
+      "url": "https://buybc.gov.bc.ca/product/salmon-wild-pacific-pink-canned/",
+      "mode": "scheduled",
+      "anchors": [
+        "St. Jean’s Cannery and Smokehouse",
+        "Wild Pacific Pink",
+        "ownership was transferred"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "french",
+      "name": "French’s · Canadian tomatoes",
+      "url": "https://www.clubhouse.ca/en-ca/frenchs/tomato-ketchup",
+      "mode": "scheduled",
+      "anchors": [
+        "prepared in Canada with 100% Canadian tomatoes",
+        "Leamington and London"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "avon",
+      "name": "COWS Creamery · Avonlea Cheddar",
+      "url": "https://www.cowscreamery.ca/pages/avonlea-clothbound-cheddar",
+      "mode": "scheduled",
+      "anchors": [
+        "Avonlea Clothbound Cheddar",
+        "farms in the rolling hills of Prince Edward Island"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "cows",
+      "name": "COWS Creamery · production in Charlottetown",
+      "url": "https://www.cowscreamery.ca/pages/about-us/",
+      "mode": "scheduled",
+      "anchors": [
+        "division of COWS Inc.",
+        "Charlottetown, PEI"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "cheddar",
+      "name": "Bothwell · Old Cheddar",
+      "url": "https://www.bothwellcheese.com/product/old-cheddar/",
+      "mode": "scheduled",
+      "anchors": [
+        "Old Cheddar",
+        "100% PURE CANADIAN MILK",
+        "New Bothwell"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "both",
+      "name": "Bothwell · milk supply",
+      "url": "https://www.bothwellcheese.com/questions-were-asked-frequently/",
+      "mode": "scheduled",
+      "anchors": [
+        "Dairy Farmers of Manitoba",
+        "within minutes of our plant"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "ice",
+      "name": "Chapman’s · vanilla ice cream, 2 L",
+      "url": "https://www.chapmans.ca/product/vanilla-ice-cream-2-litre-box/",
+      "mode": "scheduled",
+      "anchors": [
+        "Vanilla Ice Cream",
+        "Made with 100% Canadian milk"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "chips",
+      "name": "Covered Bridge · chip varieties and ingredients",
+      "url": "https://coveredbridgechips.com/en/our-chips/",
+      "mode": "scheduled",
+      "anchors": [
+        "Storm Chips",
+        "Russet Potatoes, Canola Oil, Sea Salt"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "chipstory",
+      "name": "Covered Bridge · the family farms",
+      "url": "https://coveredbridgechips.com/en/our-story/",
+      "mode": "scheduled",
+      "anchors": [
+        "Hartland, New Brunswick",
+        "Saint John River Valley",
+        "grow our dark russet potatoes"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "mustardlist",
+      "name": "Gravelbourg · gourmet mustards",
+      "url": "https://gravelbourgmustard.ca/explore-products",
+      "mode": "scheduled",
+      "anchors": [
+        "German Style Gourmet Mustard",
+        "Savoury Dill Pickle Mustard"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "mustard",
+      "name": "Gravelbourg · Saskatchewan production",
+      "url": "https://gravelbourgmustard.ca/our-story-1",
+      "mode": "scheduled",
+      "anchors": [
+        "Locally owned and operated",
+        "mustard products in Saskatchewan",
+        "seeds grown right at home"
+      ],
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "socks",
+      "name": "Stanfield’s · thermal socks",
+      "url": "https://www.stanfields.com/products/thermal-wool-blend-work-socks-3-pack",
+      "mode": "scheduled",
+      "anchors": [
+        "Thermal Wool Blend Socks",
+        "Made in Canada Fabric: 50% Wool / 50% Nylon",
+        "Truro, NS"
+      ],
+      "reviewed_at": "2026-12-04"
     }
   ]
 }
