@@ -83,6 +83,26 @@ def main():
                     assert page.url.endswith('/establishments/710/')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert not errors,errors
+                    page.goto(home)
+                    page.get_by_role('link',name='Gift guide',exact=True).click()
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.locator('[data-id="maple-leaf-bottle"] input').check()
+                    page.locator('[data-id="stanfields-thermal-socks"] input').check()
+                    assert page.url.endswith('#list=maple-leaf-bottle,stanfields-thermal-socks')
+                    page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
+                    page.locator('#gift-copy').click()
+                    expect(page.locator('#gift-url input')).to_have_value(page.url)
+                    page.emulate_media(media='print')
+                    expect(page.locator('.gift:visible')).to_have_count(2)
+                    page.emulate_media(media='screen')
+                    page.reload()
+                    expect(page.locator('.gift:visible')).to_have_count(2)
+                    page.locator('#gift-only').click()
+                    assert page.locator('.gift:visible').count()==page.locator('.gift').count()>2
+                    page.locator('#gift-clear').click()
+                    assert '#' not in page.url
+                    expect(page.locator('#gift-count')).to_contain_text('0 of')
+                    assert not errors,errors
                     context.close()
                 plain=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':844})
                 plain.goto(home);plain.get_by_role('link',name='Browse records',exact=True).click()
@@ -94,6 +114,9 @@ def main():
                 plain.goto(home+'records/label-quiz/#salt')
                 plain.locator('#salt summary').click()
                 expect(plain.locator('#salt .paths')).to_contain_text('Trinity Bay')
+                plain.goto(home+'records/gift-guide/')
+                plain.locator('a[href="../maple-leaf-bottle/"]').click()
+                expect(plain.locator('h1')).to_contain_text('Maple Syrup')
                 browser.close()
         finally:
             server.shutdown()

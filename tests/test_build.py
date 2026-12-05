@@ -42,7 +42,7 @@ class Records(unittest.TestCase):
         self.assertIn(BASE+'records/',urls)
         directory = json.loads((self.root/'web/data/establishments.json').read_text())
         establishments = directory['records'] + directory.get('earlier', [])
-        self.assertEqual(len(urls), len(self.data['products']) + 5 + len({r['slug'] for r in establishments}))
+        self.assertEqual(len(urls), len(self.data['products']) + 6 + len({r['slug'] for r in establishments}))
         visited=set();queue=[BASE+'records/']
         while queue:
             u=queue.pop()
@@ -80,6 +80,22 @@ class Records(unittest.TestCase):
         build(self.root)
         self.assertIn('Future &lt;item&gt;', (self.root/'dist/records/future-item/index.html').read_text())
         self.assertIn('future-item/', (self.root/'dist/sitemap.xml').read_text())
+
+    def test_gift_sources_and_config(self):
+        path=self.root/'web/data/gifts.json'
+        groups=json.loads(path.read_text())
+        groups['More ideas']=['oka-original']
+        path.write_text(json.dumps(groups))
+        build(self.root)
+        page=self.root/'dist/records/gift-guide/index.html'
+        self.assertEqual(Page(page).canonicals,[BASE+'records/gift-guide/'])
+        self.assertIn('../oka-original/',Page(page).urls)
+        source=next(s for s in self.data['sources'] if s['id']=='oka')
+        self.assertIn(source['url'],Page(page).urls)
+        for key in ('oka-original','unknown-gift'):
+            path.write_text(json.dumps({**groups,'Another group':[key]}))
+            with self.assertRaisesRegex(ValueError,'Duplicate or unknown gift'):
+                build(self.root)
 
     def test_question_sources_and_invalid_answer(self):
         path=self.root/'web/data/questions.json'

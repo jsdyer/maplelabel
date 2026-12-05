@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 from search_metadata import add_search_metadata
 from establishment_pages import publish_establishments
 from label_quiz import quiz
+from gift_guide import guide
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://coolcode.ca/maplelabel/'
@@ -40,7 +41,7 @@ def by_id(rows):
 
 def validate(data, status):
     products = by_id(data['products'])
-    if {'label-guide','label-quiz','quebec-cheese-and-coffee'} & set(products):
+    if {'label-guide','label-quiz','gift-guide','quebec-cheese-and-coffee'} & set(products):
         raise ValueError('Product ID collides with an editorial route')
     rules = by_id(data['rules'])
     sources = by_id(data['sources'])
@@ -121,12 +122,14 @@ def build(root=ROOT):
 
         def publish(path,title,heading,desc,body,home=False):
             prefix='../'*path.count('/') if path else './'
-            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
+            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/gift-guide/','Gift guide')+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
             script = '<script type="module" src="./app.mjs?v=3"></script>' if home else ('<script type="module" src="../establishments.mjs?v=2"></script>' if path == 'establishments/' else '')
             if path == 'records/label-quiz/':
                 script = '<script type="module" src="../../quiz.mjs"></script>'
+            if path == 'records/gift-guide/':
+                script = '<link rel="stylesheet" href="../../gifts.css"><script type="module" src="../../gifts.mjs"></script>'
             values={'TITLE':e(title)+' · Maple Label','DESC':e(desc),'PREFIX':prefix,'NAV':nav,'FOOTER':footer,'BODY':body,'HEADING':e(heading),'META':head,'INTRO':e(desc),'SCRIPT':script}
             html=template
             for k,v in values.items():html=html.replace('{{'+k+'}}',v)
@@ -156,6 +159,11 @@ def build(root=ROOT):
         feature='<section class="comparison" id="starting-example"><h2>Two Québec labels, two different promises</h2><div class="pair">'+''.join(card(p,'./') for p in (first,second))+'</div>'+a('records/quebec-cheese-and-coffee/','Read the side-by-side findings','action')+'</section>'
         filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Search the saved products<input type="search" id="query" placeholder="Try ketchup, cheddar or socks"></label><label>Province or territory<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><p id="count" role="status"></p><ul id="matches"></ul><button id="more" type="button" aria-controls="matches" hidden>Show all matches</button></div></section>
 <section id="comparison" hidden><h2>Compare origin evidence</h2><p id="pair-summary"></p><button id="another" type="button">Try another related pair</button> <a id="share-pair">Link to this comparison</a><div id="pickers"><label>First product<select id="product"></select></label><label>Compare with<select id="compare"></select></label></div><div class="pair" id="comparison-cards"></div></section>'''
+        gifts=read(root/'web/data/gifts.json')
+        publish('records/gift-guide/', 'Canadian Christmas gift ideas with product origin evidence',
+                'What’s Canadian about these gifts?',
+                'Build a Christmas shopping list from stocking stuffers, food and winter gifts. See where the ingredients came from, who made each item and which details remain unknown.',
+                guide(gifts,products,sources,dataset_date,status['needs_review'],BASE+'records/')+context)
         questions=read(root/'web/data/questions.json')
         quiz_path='records/label-quiz/'
         publish(quiz_path,'Canadian product origin quiz with real examples','Can you trace these products?',

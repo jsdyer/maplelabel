@@ -1,0 +1,33 @@
+#gifts [hidden] {display:none}
+.gift-tools {
+  padding:clamp(1rem,3vw,2rem);
+  color:#fff9e6;
+  background:#133f36;
+  border-top:5px solid #ba433a;
+  border-radius:.45rem;
+}
+.gift-tools h2 {color:#ffe19d}
+.gift-tools p {margin:.6rem 0}
+.gift-tools p:empty {margin:0}
+.gift-tools :focus-visible {outline-color:#ffda81}
+.gift-actions {display:flex; flex-wrap:wrap; gap:.5rem}
+.gift-actions button:disabled {color:#465951; background:#e4e9e5; cursor:default}
+#gift-copy:enabled {background:#ffe19d}
+#gift-url {margin-top:.8rem}
+.gift-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem}
+.gift {display:flex; flex-direction:column; background:#fff; border:1px solid var(--tan); border-top:4px solid #a13629; padding:1rem; border-radius:.3rem}
+.gift h3 {margin:.35rem 0}
+.gift p {margin:.35rem 0}
+.gift .date {margin-top:auto; padding-top:.6rem}
+.gift label {display:flex; flex:none; align-items:center; gap:.65rem; background:#f4efe3; padding:.6rem; margin-top:.6rem; cursor:pointer}
+.gift input {width:1.3rem; height:1.3rem; min-height:0; margin:0; accent-color:#164438}
+.gift.picked {border-color:#164438; box-shadow:inset 0 0 0 1px #164438}
+.gift.picked label {background:#d8ede1}
+.gift-group button {margin-top:1rem}
+@media print {
+  header, footer, .gift-tools, .gift label, .gift-group button, #gifts>p,
+  #gifts.has-picks .gift:not(.picked), #gifts.has-picks .gift-group:not(.has-picks) {display:none}
+  .gift-grid {display:block}
+  .gift {break-inside:avoid; margin:.4rem 0}
+  .intro h1 {font-size:1.6rem}
+}

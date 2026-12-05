@@ -3,9 +3,15 @@
 [Open the Made in Canada finder](https://coolcode.ca/maplelabel/) · [Browse the saved records](https://coolcode.ca/maplelabel/records/)
 
 <!-- coolcode:guide -->
-Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership.
+Build a gift list from sourced product records. Choose items, share a link or print your picks. Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership.
 Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised.
 <!-- /coolcode:guide -->
+
+## Christmas gift guide
+
+The [gift guide](https://coolcode.ca/maplelabel/records/gift-guide/) draws every product claim, source and review date from the existing catalogue. Try [a maple syrup and thermal socks shortlist](https://coolcode.ca/maplelabel/records/gift-guide/#list=maple-leaf-bottle,stanfields-thermal-socks). Each name opens the full evidence. The examples have different Canadian connections. Check the package, price and availability before purchase.
+
+The shortlist uses product IDs in the address fragment. Anyone with the link can read the choices. The page stores no list in a database or browser storage. Without scripts all entries and sources remain readable. Printing with selections includes just the chosen products.
 
 ## Explore the evidence
 
@@ -28,6 +34,8 @@ The [side-by-side Québec example](https://coolcode.ca/maplelabel/records/quebec
 ## Expand or customize
 
 Edit `web/data/catalogue.json`. Add a unique product ID, the precise claim, its applicable rule, the classified province (null if unspecified), evidence in each supported field, and at least one real related record. Add named HTTPS sources and short text anchors supporting the claim. Each product’s first source identifies the product itself. A rule source explains the criteria. Preserve unknowns as JSON null. Set a product’s optional `reviewed_at` for individual additions or later reviews. Older entries inherit the full catalogue date. The province filter describes a documented connection, which may be the company’s location. It does not guarantee the origin of every ingredient. When an editor has actually checked the full edition, set its `reviewed_at` to the review date. Every valid record automatically appears in the filter menus, public directory, JSON download and native sitemap.
+
+Edit `web/data/gifts.json` to change the gift groups and their ordered product IDs. Use each product once. Check the linked claims and any review warnings, then run the build, tests and publication steps below. The sitemap and search list update in the same build.
 
 Edit `web/data/questions.json` to add or revise a quiz round. Give it a unique slug, short tab label, question, choices, zero-based answer index and explanation. Each of its two entries lists a product ID, compact illustration label, shape from `scripts/label_quiz.py`, ingredient clue and process clue. Verify both clues against the linked product sources. The first five pairs also appear on the finder. The builder creates the answer links and review dates directly from the records. For editorial-only additions, reconcile product and editorial counts in `web/data/status.json` while preserving the last automated check date and any pending reviews.
 
