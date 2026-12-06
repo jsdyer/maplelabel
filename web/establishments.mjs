@@ -16,7 +16,13 @@ async function initialise() {
     if (!response.ok) throw new Error('Data unavailable');
     const data = await response.json();
     const rows = [...data.records, ...(data.earlier || [])];
+    const inline = results.hasAttribute('data-inline');
     function render() {
+      if (inline && !input.value.trim()) {
+        results.replaceChildren();
+        status.textContent = 'Enter a number, including any leading zeroes, or try a company or city.';
+        return;
+      }
       const exact = normal(input.value.trim());
       const hits = rows.filter(record => matches(record, input.value))
         .sort((a,b) => Number(normal(b.number) === exact) - Number(normal(a.number) === exact));
@@ -27,7 +33,7 @@ async function initialise() {
       for (const record of hits.slice(0, 40)) {
         const item = document.createElement('li');
         const link = document.createElement('a');
-        link.href = `./${encodeURIComponent(record.slug)}/`;
+        link.href = new URL('./establishments/' + encodeURIComponent(record.slug) + '/', import.meta.url).href;
         link.textContent = `${record.number} · ${record.operator || record.licensee}`;
         const place = document.createElement('span');
         place.textContent = ` — ${[record.city, record.province].filter(Boolean).join(', ')}`;

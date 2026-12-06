@@ -37,6 +37,11 @@ def publish_establishments(root, publish):
         body = f'<p>Canadian Food Inspection Agency directory retrieved {retrieved} · Open Government Licence – Canada.</p>' + ''.join(pieces)
         body += '<p>The establishment number identifies a facility in this federal list. The number alone does not establish where an animal was raised or the origin of every ingredient.</p>'
         body += f'<p><a href="{source}">Search the current CFIA list</a> · <a href="../">Find another establishment</a> · <a href="../../records/label-guide/">Read Canadian origin-label definitions</a></p>'
+        body += ('<section><h2>Check another inspection mark</h2>'
+                 '<label for="est-query">Number, company or city</label>'
+                 '<input type="search" id="est-query" placeholder="Try 051 or Laval" autocomplete="off">'
+                 '<p id="est-count" role="status">Use the full directory link above to browse all numbers.</p>'
+                 '<ul id="est-results" data-inline></ul></section>')
         publish(f'establishments/{slug}/', title, heading, description, body)
         entries.append((slug, number, name + (" (earlier listing)" if first.get("last_seen") else "")))
     links = ''.join(f'<li><a href="./{escape(slug, quote=True)}/">{escape(number)} · {escape(name)}</a></li>' for slug, number, name in entries)

@@ -125,7 +125,10 @@ def build(root=ROOT):
             nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/gift-guide/','Gift guide')+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
-            script = '<script type="module" src="./app.mjs?v=3"></script>' if home else ('<script type="module" src="../establishments.mjs?v=2"></script>' if path == 'establishments/' else '')
+            script = '<script type="module" src="./app.mjs?v=3"></script>' if home else ''
+            if path.startswith('establishments/'):
+                script = f'<script type="module" src="{prefix}establishments.mjs?v=3"></script>'
+                footer = footer.replace(prefix+'data/catalogue.json', prefix+'data/establishments.json').replace('Download the data', 'Download establishment records')
             if path == 'records/label-quiz/':
                 script = '<script type="module" src="../../quiz.mjs"></script>'
             if path == 'records/gift-guide/':

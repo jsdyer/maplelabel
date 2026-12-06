@@ -60,3 +60,5 @@ Lee Valley’s Canadian product and company pages return a security challenge to
 The Maple Syrup Leaf Bottle record links the product listing, syrup harvest description, processor statement and dated ownership history separately.
 
 The source repository is [jsdyer/maplelabel](https://github.com/jsdyer/maplelabel). Its Pages workflow builds the site, runs unit and browser tests and retains a preview artifact for pushes to main, pull requests and manual dispatches. Successful main builds deploy to [Maple Label](https://coolcode.ca/maplelabel/) through GitHub Pages. The monthly check dispatches the same publication workflow after recording the source status.
+
+Each establishment record can look up a second number, licence holder or city in the same saved directory. Establishment pages link to the CFIA-derived establishment JSON in their footer. Product pages continue to link to the separate curated product catalogue.

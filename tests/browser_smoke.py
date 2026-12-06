@@ -81,6 +81,11 @@ def main():
                     page.locator('#est-results a').first.click()
                     expect(page.locator('h1')).to_contain_text('710')
                     assert page.url.endswith('/establishments/710/')
+                    assert page.locator('footer a[href$="data/establishments.json"]').count()==1
+                    page.locator('#est-query').fill('051')
+                    expect(page.locator('#est-results a').first).to_contain_text('051')
+                    page.locator('#est-results a').first.click()
+                    assert page.url.endswith('/establishments/051/')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert not errors,errors
                     page.goto(home)
