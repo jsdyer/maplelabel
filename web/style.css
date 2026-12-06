@@ -371,3 +371,21 @@ footer {
   .shortcuts a {font-size:.86rem}
   .choices button {flex-basis:100%}
 }
+
+
+/* Keep the tool symbol beside its name and leave room for the controls. */
+header .brand::before {
+  content: "";
+  display: inline-block;
+  width: 2.15rem;
+  height: 2.15rem;
+  margin-right: .55rem;
+  vertical-align: middle;
+  background: url("./favicon.svg") center / contain no-repeat;
+}
+:root { --red:#a32128; --paper:#fffaf0; --ink:#2c221f; }
+nav { padding-block:.45rem; gap:.4rem 1rem; }
+nav div { gap:.35rem 1rem; }
+.intro { padding-top:1.2rem; }
+h1 { font-size:clamp(2rem,4.2vw,3.45rem); }
+@media(max-width:40rem){ nav div { font-size:.93rem; } }
