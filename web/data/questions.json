@@ -58,5 +58,23 @@
     "choices":["Acadian Maple","The Yukon Soaps Company","Both"],"answer":1,
     "why":"The soap company describes Indigenous ownership in Mayo. Acadian Maple records a 2019 acquisition by Authentic Seacoast. Ownership can change after publication.",
     "pair":[["detli-soap","Detli Soap","box","Juniper and fireweed","Handcrafted"],["maple-leaf-bottle","Maple syrup","bottle","Nova Scotia sap source","Acadian Maple processes syrup"]]
+  },
+  {
+    "id":"grain","label":"Cereal or pasta?","question":"Which maker specifically identifies the wheat as Canadian?",
+    "choices":["Post for Original Shreddies","Catelli for Multigrain Spaghetti","Both"],"answer":1,
+    "why":"Post names a Niagara Falls factory and describes mixed ingredient origins. Catelli names Canadian wheat but leaves the origin of the other grains open.",
+    "pair":[["original-shreddies","Cereal","box","Domestic and imported ingredients","Niagara Falls"],["catelli-multigrain","Spaghetti","box","Canadian wheat","Factory for this box unspecified"]]
+  },
+  {
+    "id":"coffee-break","label":"Coffee break","question":"Which product’s source names Indonesia?",
+    "choices":["Kick Ass coffee","Coffee Crisp","Both"],"answer":0,
+    "why":"Kicking Horse names Indonesia and two regions of the Americas for its beans. Nestlé identifies a Toronto factory for the wafer bar.",
+    "pair":[["kick-ass-coffee","Coffee","bag","Indonesia and the Americas","Roasted in Canada"],["coffee-crisp","Wafer bar","box","Growing locations unspecified","Prepared in Toronto"]]
+  },
+  {
+    "id":"paper","label":"Paper products","question":"What do Cashmere and SpongeTowels have in common?",
+    "choices":["Every roll comes from one mill","Every material is Canadian","Kruger makes both brands"],"answer":2,
+    "why":"Kruger describes Canadian manufacturing across three provinces. Its materials note includes imported inputs for products carrying the claim.",
+    "pair":[["cashmere","Tissue","bag","Domestic and imported materials for qualifying packs","Check the individual pack"],["spongetowels","Towels","bag","Domestic and imported materials for qualifying packs","Check the individual pack"]]
   }
 ]

@@ -55,6 +55,7 @@ async function boot() {
     if ([...$(id).options].some((o) => o.value === query.get(id)))
       $(id).value = query.get(id);
   }
+  let held = byId.get(query.get("hold"));
   function drawCards(preferred = $("compare").value) {
     const left = byId.get($("product").value);
     const right =
@@ -127,11 +128,15 @@ async function boot() {
     }
     url.searchParams.set("product", $("product").value);
     url.searchParams.set("compare", $("compare").value);
+    if (held) url.searchParams.set("hold",held.id);
+    else url.searchParams.delete("hold");
     history.replaceState(null, "", url);
   }
   const limit = 6;
   let expanded = false;
   function showResults() {
+    $("held").hidden = !held;
+    $("held-name").textContent = held ? "Keeping " + held.name + ". Search or filter, then choose a second product." : "";
     const filters = state();
     const candidates = matching(products, {...filters, evidence:""}, rules);
     for (const option of $("evidence").options) {
@@ -161,21 +166,43 @@ async function boot() {
           note.className = "matched-note";
           main.append(note);
         }
+        const actions = node("div");
+        actions.className = "product-actions";
+        const keep = node("button", held ? "Keep instead" : "Keep to compare");
+        keep.type = "button";
+        keep.setAttribute("aria-label",keep.textContent + " · " + p.name);
+        keep.onclick = () => {
+          held = p;
+          address();
+          showResults();
+          $("query").focus();
+          $("query").select();
+        };
         select.type = "button";
-        select.setAttribute("aria-label", "Compare " + p.name);
+        if (held) select.textContent = held === p ? "Kept" : "Compare both";
+        select.disabled = held === p;
+        select.setAttribute("aria-label", select.textContent + " · " + p.name + (held && held !== p ? " with " + held.name : ""));
         select.addEventListener("click", () => {
-          $("product").value = p.id;
-          drawCards(p.related[0]);
+          $("product").value = (held || p).id;
+          drawCards(held ? p.id : p.related[0]);
           address();
           history.replaceState(null, "", "#comparison");
           $("comparison").scrollIntoView({ block: "start" });
           $("product").focus({ preventScroll: true });
         });
-        row.append(main, select);
+        actions.append(select);
+        if (held !== p) actions.append(keep);
+        row.append(main, actions);
         return row;
       }),
     );
   }
+  $("release").onclick = () => {
+    held = undefined;
+    address();
+    showResults();
+    $("query").focus();
+  };
   $("more").addEventListener("click", () => {
     expanded = !expanded;
     showResults();
@@ -214,9 +241,9 @@ async function boot() {
   };
   drawCards(second.id);
   showResults();
-  for (const id of ["finder", "filters", "results", "comparison", "by-place"])
+  for (const id of ["starters", "finder", "filters", "results", "comparison", "by-place"])
     $(id).hidden = false;
-  if (["#comparison", "#finder"].includes(location.hash)) document.querySelector(location.hash).scrollIntoView();
+  if (["#comparison", "#finder", "#query"].includes(location.hash)) document.querySelector(location.hash).scrollIntoView();
 }
 boot().catch(() => {
   $("finder").hidden = false;

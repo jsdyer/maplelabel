@@ -1025,6 +1025,264 @@
         "muskox-leather"
       ],
       "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "original-shreddies",
+      "name": "Original Shreddies",
+      "brand": "Post",
+      "province": "Ontario",
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Prepared in Niagara Falls, Ontario",
+      "summary": "The cereal box can name a Canadian factory while the ingredient note covers more than one country.",
+      "inputs": "Post describes a mix of Canadian and imported ingredients. It names whole grain wheat without assigning every ingredient a country.",
+      "processing": "Post makes the cereal in Niagara Falls, Ontario.",
+      "ownership": null,
+      "sources": [
+        "post-original"
+      ],
+      "related": [
+        "catelli-multigrain",
+        "coffee-crisp"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "coffee-crisp",
+      "name": "Coffee Crisp wafer bar, 50 g",
+      "brand": "Nestlé",
+      "province": "Ontario",
+      "category": "Snacks",
+      "rule": "local",
+      "claim": "Prepared in Toronto",
+      "summary": "Nestlé names the street where it makes this chocolate wafer bar. The listing leaves the growing locations of its ingredients open.",
+      "inputs": null,
+      "processing": "Nestlé identifies its Sterling Road factory in Toronto.",
+      "ownership": null,
+      "sources": [
+        "nestle-crisp"
+      ],
+      "related": [
+        "kick-ass-coffee",
+        "original-shreddies"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "meyer-skillet",
+      "name": "HybridClad stainless steel skillet, 28 cm",
+      "brand": "Meyer",
+      "province": "Prince Edward Island",
+      "category": "Cookware",
+      "rule": "local",
+      "claim": "Meyer describes this skillet as made in Canada",
+      "summary": "Meyer owns a cookware factory on Prince Edward Island. Its affiliates also operate factories overseas. Check the specific pan and size.",
+      "inputs": null,
+      "processing": "The product listing names Canada. The company page describes its PEI factory separately.",
+      "ownership": "Meyer Canada identifies itself as an affiliate of Meyer International Holdings and the owner of the PEI factory.",
+      "sources": [
+        "meyer-pan",
+        "meyer-company"
+      ],
+      "related": [
+        "veritas-block-plane",
+        "sherwood-puck"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "tru-earth-strips",
+      "name": "Eco-Strips laundry detergent sheets",
+      "brand": "Tru Earth",
+      "province": null,
+      "category": "Household",
+      "rule": "local",
+      "claim": "Manufactured in Canada",
+      "summary": "Tru Earth answers the manufacturing question for its laundry strips as a family. Other cleaning products need their own evidence.",
+      "inputs": null,
+      "processing": "Tru Earth says it makes each Eco-Strip in a Canadian facility.",
+      "ownership": null,
+      "sources": [
+        "tru-sheets"
+      ],
+      "related": [
+        "spongetowels",
+        "detli-soap"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "tundra-boots",
+      "name": "Tundra women’s winter boots",
+      "brand": "Kamik",
+      "province": null,
+      "category": "Clothing",
+      "rule": "local",
+      "claim": "Kamik identifies Canada as the manufacturing country",
+      "summary": "The statement applies to the women’s Tundra model. A different boot in the same store may have a different origin.",
+      "inputs": null,
+      "processing": "Kamik lists these boots as made in Canada.",
+      "ownership": null,
+      "sources": [
+        "kamik-tundra"
+      ],
+      "related": [
+        "stanfields-thermal-socks",
+        "langford-parka"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "cashmere",
+      "name": "Cashmere bathroom tissue",
+      "brand": "Cashmere",
+      "province": null,
+      "category": "Household",
+      "rule": "local",
+      "claim": "Included in Kruger’s Canadian manufacturing campaign",
+      "summary": "Cashmere and SpongeTowels share a manufacturer. The company lists three provinces across its campaign. This record covers the brand family. Check your pack for the exact claim.",
+      "inputs": "Kruger says its products carrying a Canadian manufacturing claim use domestic and imported materials.",
+      "processing": "Kruger names BC, Ontario and Quebec across its tissue brands. The campaign does not assign a specific roll to a mill.",
+      "ownership": null,
+      "sources": [
+        "kruger-brands",
+        "kruger-campaign"
+      ],
+      "related": [
+        "spongetowels",
+        "tru-earth-strips"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "spongetowels",
+      "name": "SpongeTowels paper towels",
+      "brand": "SpongeTowels",
+      "province": null,
+      "category": "Household",
+      "rule": "local",
+      "claim": "Included in Kruger’s Canadian manufacturing campaign",
+      "summary": "Look for the materials qualifier on the package. A Canadian mill can use materials from more than one country. This record covers the brand family. Check your pack for the exact claim.",
+      "inputs": "Kruger says its products carrying a Canadian manufacturing claim use domestic and imported materials.",
+      "processing": "Kruger names BC, Ontario and Quebec across its tissue brands. The campaign does not assign a specific roll to a mill.",
+      "ownership": null,
+      "sources": [
+        "kruger-brands",
+        "kruger-campaign"
+      ],
+      "related": [
+        "cashmere",
+        "tru-earth-strips"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "catelli-multigrain",
+      "name": "Multigrain Spaghetti",
+      "brand": "Catelli",
+      "province": "Quebec",
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Made with Canadian wheat",
+      "summary": "This pasta includes several grains. Catelli singles out the wheat when it names Canada.",
+      "inputs": "Catelli identifies Canadian whole grain wheat. The listing also includes rye, buckwheat, barley and brown rice without assigning a country to each.",
+      "processing": "Barilla reports a Montreal pasta facility. These sources leave the factory for this box open.",
+      "ownership": "Barilla’s 2025 report identifies Barilla Canada and Catelli Montreal as wholly owned subsidiaries of the Italian group. Barilla Canada sells the Catelli brand.",
+      "sources": [
+        "catelli-multi",
+        "barilla-report"
+      ],
+      "related": [
+        "catelli-whole-grains",
+        "original-shreddies"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "catelli-whole-grains",
+      "name": "Whole Grains Spaghetti",
+      "brand": "Catelli",
+      "province": "Quebec",
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Made with Canadian wheat",
+      "summary": "Compare the ingredient lists on the two Catelli boxes. This one lists whole durum wheat semolina.",
+      "inputs": "Catelli identifies the whole wheat as Canadian.",
+      "processing": "Barilla reports a Montreal pasta facility. These sources leave the factory for this box open.",
+      "ownership": "Barilla’s 2025 report identifies Barilla Canada and Catelli Montreal as wholly owned subsidiaries of the Italian group. Barilla Canada sells the Catelli brand.",
+      "sources": [
+        "catelli-whole",
+        "barilla-report"
+      ],
+      "related": [
+        "catelli-multigrain",
+        "original-shreddies"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "hemp-hearts",
+      "name": "Natural Hemp Hearts",
+      "brand": "Manitoba Harvest",
+      "province": null,
+      "category": "Pantry",
+      "rule": "local",
+      "claim": "Hemp seeds grown in Canada",
+      "summary": "The brand includes a province in its name. The product listing gives the growing country without singling out a province.",
+      "inputs": "Manitoba Harvest identifies Canadian-grown hemp seeds.",
+      "processing": null,
+      "ownership": null,
+      "sources": [
+        "manitoba-hearts"
+      ],
+      "related": [
+        "catelli-whole-grains",
+        "red-fife"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "kick-ass-coffee",
+      "name": "Kick Ass coffee",
+      "brand": "Kicking Horse Coffee",
+      "province": "British Columbia",
+      "category": "Drinks",
+      "rule": "local",
+      "claim": "Roasted in Canada",
+      "summary": "The beans, the roaster and the company history each tell a different part of the story. The business began in Invermere, BC.",
+      "inputs": "The maker lists Indonesia, Central America and South America for the beans.",
+      "processing": "Kicking Horse says it roasts all its beans in Canada.",
+      "ownership": "Lavazza Group describes Kicking Horse joining the group in 2017. Its history gives no ownership percentage for this record.",
+      "sources": [
+        "kick-ass-page",
+        "lavazza-history"
+      ],
+      "related": [
+        "balanced-espresso",
+        "coffee-crisp"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "sherwood-puck",
+      "name": "Canadian Tire logo hockey puck, 6 oz",
+      "brand": "Sherwood",
+      "province": null,
+      "category": "Sports equipment",
+      "rule": "retailer",
+      "claim": "Canadian Tire lists the puck as made in Canada",
+      "summary": "Match item 083-0037 to the store listing. The logo alone cannot tell you where a puck was made.",
+      "inputs": null,
+      "processing": "The retailer gives Canada as the manufacturing country for this rubber puck.",
+      "ownership": null,
+      "sources": [
+        "sherwood-puck"
+      ],
+      "related": [
+        "roustan-hockey-sticks",
+        "harris-hockey-scoreboard"
+      ],
+      "reviewed_at": "2026-12-07"
     }
   ],
   "rules": [
@@ -1089,6 +1347,13 @@
       "name": "Producer location statement",
       "type": "Producer statement",
       "description": "Read the maker’s exact product and place wording. Geographic details about one ingredient, a process or a range apply only to the scope stated.",
+      "source": null
+    },
+    {
+      "id": "retailer",
+      "name": "Retailer location statement",
+      "type": "Retailer statement",
+      "description": "A store names a place for a particular item. Match the item number on the listing to your package and check the maker’s wording. A store listing alone leaves the origin of the parts and the share of Canadian costs open.",
       "source": null
     }
   ],
@@ -1776,6 +2041,170 @@
         "made in canada"
       ],
       "reviewed_at": "2026-12-04"
+    },
+    {
+      "id": "post-original",
+      "name": "Post · Original Shreddies",
+      "url": "https://www.postconsumerbrands.ca/brand/shreddies/original-shreddies/",
+      "mode": "editorial",
+      "anchors": [
+        "Niagara Falls",
+        "domestic and imported ingredients"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "nestle-crisp",
+      "name": "Nestlé · Coffee Crisp 50 g",
+      "url": "https://www.madewithnestle.ca/coffee-crisp/coffee-crisp-50-g.html",
+      "mode": "editorial",
+      "anchors": [
+        "Sterling Rd",
+        "Toronto"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "meyer-pan",
+      "name": "Meyer · HybridClad 28 cm skillet",
+      "url": "https://meyercanada.ca/products/meyer-hybridclad-stainless-steel-28cm-11-skillet-made-in-canada",
+      "mode": "editorial",
+      "anchors": [
+        "HybridClad",
+        "Made in Canada"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "tru-sheets",
+      "name": "Tru Earth · Laundry sheet questions",
+      "url": "https://ca.tru.earth/pages/faq",
+      "mode": "editorial",
+      "anchors": [
+        "manufactured in Canada",
+        "Eco-Strip"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "kamik-tundra",
+      "name": "Kamik · Women’s Tundra",
+      "url": "https://www.kamik.com/products/tundra-womens-winter-boots",
+      "mode": "editorial",
+      "anchors": [
+        "Tundra",
+        "Made in Canada"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "kruger-brands",
+      "name": "Kruger Products · Tissue brands and materials",
+      "url": "https://www.krugerproducts.ca/en-ca/our-brands",
+      "mode": "editorial",
+      "anchors": [
+        "Cashmere",
+        "domestic and imported materials"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "kruger-campaign",
+      "name": "Kruger Products · Canadian production campaign, February 2025",
+      "url": "https://www.krugerproducts.ca/en-ca/news-and-media/zed-not-zee-kruger-products-embraces-unique-canadianisms-encourage-consumers-buy-canadian",
+      "mode": "editorial",
+      "anchors": [
+        "SpongeTowels",
+        "British Columbia"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "catelli-multi",
+      "name": "Catelli · Multigrain Spaghetti",
+      "url": "https://www.catelli.ca/en/pastas/catelli-healthy-harvest-multigrain-spaghetti",
+      "mode": "editorial",
+      "anchors": [
+        "Canadian wheat",
+        "rye flour"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "meyer-company",
+      "name": "Meyer · Canadian company and factories",
+      "url": "https://meyercanada.ca/pages/about",
+      "mode": "editorial",
+      "anchors": [
+        "Prince Edward Island",
+        "Meyer International Holdings"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "manitoba-hearts",
+      "name": "Manitoba Harvest · Natural Hemp Hearts",
+      "url": "https://manitobaharvest.com/products/natural-hemp-hearts",
+      "mode": "editorial",
+      "anchors": [
+        "Canadian grown hemp seeds"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "lavazza-history",
+      "name": "Lavazza Group · Thirty years of Kicking Horse Coffee",
+      "url": "https://www.lavazzagroup.com/en/our-stories/news-and-media/Thirty-years-of-Kicking-Horse-Coffee-the-story-of-a-big-dream-that-started-in-a-garage.html",
+      "mode": "editorial",
+      "anchors": [
+        "Invermere",
+        "2017"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "barilla-report",
+      "name": "Barilla · Canadian supply chain report, 2025",
+      "url": "https://www.barilla.com/en-ca/legal/fighting-against-forced-labour-and-child-labour-in-supply-chains-act",
+      "mode": "editorial",
+      "anchors": [
+        "wholly owned subsidiaries",
+        "Catelli Montreal"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "kick-ass-page",
+      "name": "Kicking Horse · Kick Ass coffee",
+      "url": "https://kickinghorsecoffee.ca/products/kick-ass-coffee",
+      "mode": "editorial",
+      "anchors": [
+        "Indonesia",
+        "roasted in Canada"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "sherwood-puck",
+      "name": "Canadian Tire · Sherwood puck, 083-0037",
+      "url": "https://www.canadiantire.ca/en/pdp/canadian-tire-hockey-puck-0830037p.html",
+      "mode": "editorial",
+      "anchors": [
+        "Sherwood",
+        "made in Canada"
+      ],
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "catelli-whole",
+      "name": "Catelli · Whole Grains Spaghetti",
+      "url": "https://www.catelli.ca/en/pastas/catelli-healthy-harvest-whole-wheat-spaghetti/",
+      "mode": "editorial",
+      "anchors": [
+        "Canadian Whole Wheat",
+        "semolina"
+      ],
+      "reviewed_at": "2026-12-07"
     }
   ]
 }

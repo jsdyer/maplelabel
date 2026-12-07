@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 from search_metadata import add_search_metadata
 from establishment_pages import publish_establishments
 from label_quiz import quiz
+from shelf import shelf
 from gift_guide import guide
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +126,7 @@ def build(root=ROOT):
             nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/gift-guide/','Gift guide')+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
-            script = '<script type="module" src="./app.mjs?v=4"></script>' if home else ''
+            script = '<script type="module" src="./app.mjs?v=5"></script>' if home else ''
             if path.startswith('establishments/'):
                 script = f'<script type="module" src="{prefix}establishments.mjs?v=3"></script>'
                 footer = footer.replace(prefix+'data/catalogue.json', prefix+'data/establishments.json').replace('Download the data', 'Download establishment records')
@@ -160,7 +161,7 @@ def build(root=ROOT):
         if status['needs_review']:
             context+=f'<p class="notice">{len(status["needs_review"])} monitored source(s) need review after the {e(status["last_attempt"])} check. The previous reviewed records remain available.</p>'
         feature='<section class="comparison" id="starting-example"><h2>Two Québec labels, two different promises</h2><div class="pair">'+''.join(card(p,'./') for p in (first,second))+'</div>'+a('records/quebec-cheese-and-coffee/','Read the side-by-side findings','action')+'</section>'
-        filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Search the saved products<input type="search" id="query" placeholder="Try ketchup, cheddar or socks"></label><label>Province or territory<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><label>Records with notes on<select id="evidence"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><p id="count" role="status"></p><ul id="matches"></ul><button id="more" type="button" aria-controls="matches" hidden>Show all matches</button></div></section>
+        filters='''<section id="finder" hidden><h2>Find a product</h2><form id="filters" hidden><label class="search">Search the saved products<input type="search" id="query" placeholder="Try coffee or boots"></label><label>Province or territory<select id="province"></select></label><label>Category<select id="category"></select></label><label>Claim or program<select id="rule"></select></label><label>Records with notes on<select id="evidence"></select></label><button type="reset">Clear filters</button></form><div id="results" hidden><div id="held" hidden><span id="held-name"></span> <button type="button" id="release">Remove</button></div><p id="count" role="status"></p><ul id="matches"></ul><button id="more" type="button" aria-controls="matches" hidden>Show all matches</button></div></section>
 <section id="comparison" hidden><a href="#finder">↑ Find another product</a><h2>What can we tell from these labels?</h2><p id="pair-summary"></p><button id="another" type="button">Try another related pair</button> <a id="share-pair">Link to this comparison</a><div id="pickers"><label>First product<select id="product"></select></label><label>Compare with<select id="compare"></select></label></div><div id="comparison-cards"><div id="side-by-side"></div><h3>Where the claims come from</h3><div class="pair" id="pair-sources"></div></div></section>'''
         gifts=read(root/'web/data/gifts.json')
         publish('records/gift-guide/', 'Canadian Christmas gift ideas with product origin evidence',
@@ -173,13 +174,12 @@ def build(root=ROOT):
                 'Pick a pair and guess where the ingredients came from, where the product was made or who owns the business. Reveal the answer and check the original evidence.',
                 quiz(questions,products,sources,data['reviewed_at'])+context)
         places=sorted({p['province'] for p in products.values() if p['province']})
-        intro=f'Explore {len(products)} selected products with Canadian connections. Follow a crop to the factory, compare two brands or check what a maple leaf on a package can tell you.'
+        intro=f'Compare ingredients, factories and ownership across {len(products)} products with Canadian connections.'
         opening=('<div class="invitation"><div><strong>Can you trace these two drinks?</strong>'
                  '<span>One maker, two crops. Guess the origins and reveal the evidence.</span></div>'+
                  a('./'+quiz_path,'Play the '+str(len(questions))+'-question quiz','action')+'</div>')
-        examples=[a('./?product='+q['pair'][0][0]+'&compare='+q['pair'][1][0]+'#comparison',q['label'])
-                  for q in questions]
-        filters=filters.replace('<form id="filters"', '<p class="pair-hint">Compare a pair or search below.</p><div class="shortcuts">'+''.join(examples[:5])+'</div><form id="filters"')
+        filters=('<div id="starters" hidden><div class="shelf-heading"><h2>Compare a pair</h2>'
+                 '<a href="#query">Search products ↓</a></div>'+shelf(products)+'</div>'+filters)
         browse='<section id="by-place" hidden><h2>Explore by place</h2><p>A place can identify a supplier, processor, farm or company. Some products have connections to several places. The filter uses one directory location per product. Search the text to find other connections.</p>'
         browse+='<div id="places" class="shortcuts">'+''.join(a('./?'+urlencode({'province':place})+'#finder',place+' · '+str(sum(p['province']==place for p in products.values()))) for place in places)+'</div></section>'
         publish('',tool['task_label'],'Made in Canada finder',intro,filters+opening+browse+feature+

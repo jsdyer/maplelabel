@@ -1,7 +1,7 @@
 {
   "id": "maplelabel",
   "title": "Maple Label",
-  "description": "Trace ingredients, manufacturing and ownership on selected Canadian products. Try a label quiz, compare two brands or look up a meat inspection number.",
+  "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Keep one item while you search for another, try the quiz or look up a meat inspection number.",
   "task_label": "Made in Canada Finder",
   "category": "explorers",
   "tags": [
@@ -16,7 +16,10 @@
     "origin quiz",
     "ingredients",
     "ownership",
-    "meat inspection numbers"
+    "meat inspection numbers",
+    "Canadian groceries",
+    "household products",
+    "Made in Canada"
   ],
   "icon": "badge-check",
   "url": "/maplelabel/",
@@ -66,6 +69,10 @@
     {
       "path": "records/label-quiz/",
       "title": "Can you trace the ingredients and makers behind Canadian labels?"
+    },
+    {
+      "path": "records/kick-ass-coffee/",
+      "title": "Where does Kicking Horse get the beans for its Kick Ass coffee?"
     }
   ]
 }

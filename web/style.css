@@ -411,3 +411,62 @@ h1 { font-size:clamp(2rem,4.2vw,3.45rem); }
   #matches li:has(.matched-note) { display:block }
   #filters .search { flex-basis:100% }
 }
+
+/* Four illustrated comparisons on a grocery shelf. */
+main:has(#finder) .intro { max-width:none; padding-block:1.5rem .7rem }
+main:has(#finder) .intro p { max-width:72ch }
+#finder { border-top:0; padding-top:.3rem }
+.shelf {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.38rem,1vw,.85rem);
+  border-bottom:5px solid #956647; box-shadow:0 4px 0 #ead3ad;
+  margin:.9rem 0 1.8rem; padding-inline:.3rem;
+}
+.shelf a {
+  background:#fffef9; color:var(--ink); text-decoration:none;
+  border:1px solid var(--tan); border-bottom:none; border-radius:.45rem .45rem 0 0;
+}
+.shelf svg { display:block; width:100%; height:6.2rem; border-radius:.4rem .4rem 0 0 }
+.shelf span { display:block; padding:.55rem .78rem .8rem; font-size:.9rem; line-height:1.36 }
+.shelf strong { display:block; margin-bottom:.22rem; font:700 1.15rem/1.15 Georgia,serif; color:#832426 }
+.shelf a:hover,.shelf a:focus-visible { background:#fff0d6 }
+.shelf a:hover strong,.shelf a:focus-visible strong { text-decoration:underline }
+#filters {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:clamp(.75rem,2vw,1.3rem);
+  background:#e9efe4; border:1px solid #c3d1bc; border-radius:.5rem;
+}
+#filters .search { grid-column:1/-2 }
+#filters .search input { font-size:1.05rem }
+#filters button { grid-column:-2/-1;grid-row:1; font-size:.95rem }
+#results { max-width:none }
+#matches li { padding:.9rem 0; gap:1rem }
+#matches a { font:700 1.23rem/1.2 Georgia,serif; color:#832426 }
+#matches span { margin-top:.25rem }
+.product-actions { display:flex; flex-wrap:wrap; gap:.4rem; flex:0 0 auto }
+.product-actions button { font-size:.88rem }
+.product-actions button:first-child { background:#205246; color:white; border-color:#205246 }
+.product-actions button:first-child:hover { background:#143c32 }
+.product-actions button:disabled { opacity:.7; cursor:default }
+#held { margin-top:1rem; padding:.7rem 1rem; border-left:4px solid #a32128; background:#fbe7c4 }
+#held button { margin:.25rem; min-height:2.5rem }
+@media(max-width:47rem) {
+ .shelf {grid-template-columns:repeat(2,minmax(0,1fr));border:none;box-shadow:none;padding:0}
+ .shelf a { border-bottom:3px solid #956647 }
+ .shelf svg { height:3.7rem }
+ .shelf span { padding:.4rem .5rem; font-size:.82rem }
+ .shelf strong { font-size:1rem }
+ #filters { grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem }
+ #filters .search { grid-column:1/-1 }
+ #filters button { grid-row:auto;grid-column:1/-1 }
+ #matches li { display:block }
+ .product-actions { margin-top:.6rem }
+}
+
+.shelf-heading { display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem 1rem; justify-content:space-between }
+.shelf-heading h2 { margin:0 }
+.shelf-heading a { font-weight:650 }
+#query { scroll-margin-top:9rem }
+@media(max-width:47rem) {
+  main:has(#finder) .intro { padding-block:.75rem .4rem }
+  main:has(#finder) .intro p { font-size:1rem; margin-bottom:.5rem }
+  .shelf { margin-bottom:1rem }
+}

@@ -97,6 +97,18 @@ class Records(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Duplicate or unknown gift'):
                 build(self.root)
 
+    def test_editorial_counts_and_shelf_links(self):
+        from shelf import PAIRS, shelf
+        products = {p['id']: p for p in self.data['products']}
+        for mode in ('scheduled', 'editorial'):
+            self.assertEqual(self.status[mode+'_sources'],
+                             sum(s['mode'] == mode for s in self.data['sources']))
+        markup = shelf(products)
+        for _, _, _, left, right in PAIRS:
+            self.assertIn(f'product={left}&amp;compare={right}#comparison', markup)
+        with self.assertRaisesRegex(ValueError, 'Invalid shelf pair'):
+            shelf({})
+
     def test_question_sources_and_invalid_answer(self):
         path=self.root/'web/data/questions.json'
         questions=json.loads(path.read_text())
