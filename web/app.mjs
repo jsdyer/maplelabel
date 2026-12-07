@@ -1,4 +1,4 @@
-import { hasNote, matching, selection, topics } from "./model.mjs?v=4";
+import { inspectionNumber, hasNote, matching, selection, topics } from "./model.mjs?v=6";
 const $ = (id) => document.getElementById(id);
 function node(tag, text) {
   const n = document.createElement(tag);
@@ -138,6 +138,13 @@ async function boot() {
     $("held").hidden = !held;
     $("held-name").textContent = held ? "Keeping " + held.name + ". Search or filter, then choose a second product." : "";
     const filters = state();
+    const number = inspectionNumber(filters.q);
+    const lookup = $("inspection-link");
+    lookup.hidden = !number;
+    if (number) {
+      lookup.href = "./establishments/#number=" + encodeURIComponent(number);
+      lookup.textContent = "Meat inspection mark? Look up " + number + " in the CFIA directory →";
+    }
     const candidates = matching(products, {...filters, evidence:""}, rules);
     for (const option of $("evidence").options) {
       const field = option.value;

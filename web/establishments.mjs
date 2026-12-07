@@ -1,7 +1,9 @@
-import { normal } from './model.mjs';
+import { normal, inspectionNumber } from './model.mjs?v=6';
 
 export function matches(record, query) {
   const value = normal(query.trim());
+  const number = inspectionNumber(query);
+  if (number && normal(record.number) === normal(number)) return true;
   return [record.number, record.licensee, record.operator, record.city, record.province, record.address]
     .some(field => normal(String(field || '')).includes(value));
 }
@@ -17,13 +19,15 @@ async function initialise() {
     const data = await response.json();
     const rows = [...data.records, ...(data.earlier || [])];
     const inline = results.hasAttribute('data-inline');
+    const supplied = new URLSearchParams(location.hash.slice(1)).get('number');
+    if (!inline && supplied && inspectionNumber(supplied)) input.value = inspectionNumber(supplied);
     function render() {
       if (inline && !input.value.trim()) {
         results.replaceChildren();
         status.textContent = 'Enter a number, including any leading zeroes, or try a company or city.';
         return;
       }
-      const exact = normal(input.value.trim());
+      const exact = normal(inspectionNumber(input.value) || input.value.trim());
       const hits = rows.filter(record => matches(record, input.value))
         .sort((a,b) => Number(normal(b.number) === exact) - Number(normal(a.number) === exact));
       status.textContent = hits.length === 0 ? 'No match in this snapshot. Try fewer letters or check the current CFIA list.'

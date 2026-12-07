@@ -53,3 +53,9 @@ export function selection(products, params) {
     requested && requested !== first ? requested : byId.get(first.related[0]);
   return [first, second];
 }
+
+// Keep letters and leading zeroes. Some directory identifiers contain a literal hyphen.
+export function inspectionNumber(value) {
+  const match = value.trim().match(/^(?:est(?:ablishment)?\.?\s*#?\s*)?([a-z]{0,3}\s*\d+[a-z]?)$/i);
+  return match ? match[1].replace(/\s/g, "").toUpperCase() : "";
+}

@@ -67,4 +67,6 @@ The Maple Syrup Leaf Bottle record links the product listing, syrup harvest desc
 
 The source repository is [jsdyer/maplelabel](https://github.com/jsdyer/maplelabel). Its Pages workflow builds the site, runs unit and browser tests and retains a preview artifact for pushes to main, pull requests and manual dispatches. Successful main builds deploy to [Maple Label](https://coolcode.ca/maplelabel/) through GitHub Pages. The monthly check dispatches the same publication workflow after recording the source status.
 
+Enter a printed number such as EST. 051 or S136 in the product finder to open the separate meat lookup. The lookup link carries the number in a URL fragment. Keep any leading zeroes. Current record pages also link to other numbers with the exact same nonempty licence holder name or the same municipality and province. The build derives both lists from current CFIA rows and omits historical listings. These links cannot establish a supply chain.
+
 Each establishment record can look up a second number, licence holder or city in the same saved directory. Establishment pages link to the CFIA-derived establishment JSON in their footer. Product pages continue to link to the separate curated product catalogue.

@@ -470,3 +470,8 @@ main:has(#finder) .intro p { max-width:72ch }
   main:has(#finder) .intro p { font-size:1rem; margin-bottom:.5rem }
   .shelf { margin-bottom:1rem }
 }
+
+#inspection-link { margin-top:1rem }
+.neighbours details { border:1px solid var(--rule); background:white; margin:.55rem 0 }
+.neighbours summary { cursor:pointer; padding:.8rem; font-weight:650; color:#205246 }
+.neighbours li { padding:.35rem .7rem .35rem 0 }
