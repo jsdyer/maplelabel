@@ -48,3 +48,10 @@ test("the finder restores a valid selection and substitutes a distinct compariso
     assert.ok(left && right && left !== right);
   }
 });
+test("filter for a recorded note, including partial evidence, and exclude empty fields",()=>{
+  const base=data.products[0];
+  const rows=[null,"  ","The maker gives a past owner only."].map((ownership,i)=>({...base,id:String(i),ownership}));
+  assert.deepEqual(matching(rows,{evidence:"ownership"},rules).map(r=>r.id),["2"]);
+  assert.equal(matching(rows,{evidence:"ownership",q:"unmatched"},rules).length,0);
+  assert.equal(matching(rows,{},rules).length,3);
+});

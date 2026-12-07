@@ -389,3 +389,25 @@ nav div { gap:.35rem 1rem; }
 .intro { padding-top:1.2rem; }
 h1 { font-size:clamp(2rem,4.2vw,3.45rem); }
 @media(max-width:40rem){ nav div { font-size:.93rem; } }
+
+/* Keep each question aligned across products, including on a phone. */
+.pair-hint { margin-bottom:.2rem }
+.matched-note { margin:.35rem 0; max-width:65ch }
+#comparison,#finder { scroll-margin-top:1rem }
+#comparison h2 { margin-top:.6rem }
+#side-by-side table { width:100%; table-layout:fixed; border-collapse:collapse; margin:1rem 0 1.4rem }
+#side-by-side :is(th,td) { padding:.75rem 1rem; text-align:left; vertical-align:top; overflow-wrap:anywhere }
+#side-by-side thead th { background:#214d44; color:white; font-size:1.12rem }
+#side-by-side thead th+th { background:#763129 }
+#side-by-side small { color:inherit; display:block; margin-bottom:.25rem; font-weight:400 }
+#side-by-side a { color:inherit }
+#side-by-side tbody th { background:#eae5d7; padding-block:.4rem; font-size:.92rem }
+#side-by-side td { background:#f0f8f2 }
+#side-by-side td+td { background:#fff0e9 }
+#side-by-side .unknown { font-style:italic; color:#594f4c }
+#pair-sources article:first-child { border-top-color:#214d44 }
+@media(max-width:40rem) {
+  #side-by-side :is(th,td) { padding:.55rem; font-size:.93rem }
+  #matches li:has(.matched-note) { display:block }
+  #filters .search { flex-basis:100% }
+}

@@ -6,6 +6,16 @@ export function normal(value) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+export const topics = [
+  ["inputs", "Ingredients or materials"],
+  ["processing", "Manufacturing"],
+  ["ownership", "Ownership"],
+];
+
+export function hasNote(product, field) {
+  return typeof product[field] === "string" && product[field].trim().length > 0;
+}
+
 export function matching(products, filters, rules) {
   const words = normal(filters.q).trim().split(/\s+/).filter(Boolean);
   return products.filter((product) => {
@@ -24,6 +34,7 @@ export function matching(products, filters, rules) {
       ].join(" "),
     );
     return (
+      (!filters.evidence || hasNote(product, filters.evidence)) &&
       (!filters.province ||
         (product.province || "unspecified") === filters.province) &&
       (!filters.category || product.category === filters.category) &&

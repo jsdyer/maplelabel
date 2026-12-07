@@ -3,6 +3,8 @@
 [Open the Made in Canada finder](https://coolcode.ca/maplelabel/) · [Browse the saved records](https://coolcode.ca/maplelabel/records/)
 
 <!-- coolcode:guide -->
+Filter for records with notes on ingredients, manufacturing or ownership. Read the matching wording in search results, then compare both products one question at a time, even on a phone.
+
 Build a gift list from sourced product records. Choose items, share a link or print your picks. Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership.
 Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised.
 <!-- /coolcode:guide -->
@@ -14,6 +16,8 @@ The [gift guide](https://coolcode.ca/maplelabel/records/gift-guide/) draws every
 The shortlist uses product IDs in the address fragment. Anyone with the link can read the choices. The page stores no list in a database or browser storage. Without scripts all entries and sources remain readable. Printing with selections includes just the chosen products.
 
 ## Explore the evidence
+
+[Find ownership notes](https://coolcode.ca/maplelabel/?evidence=ownership#finder) or [compare the two ketchups](https://coolcode.ca/maplelabel/?product=frenchs-ketchup&compare=canada-sauce-ketchup#comparison). The evidence filter counts nonblank notes after applying the other filters to the current catalogue. A note can mention historical ownership, partial sourcing or a factory without naming its location. These counts say how much the records discuss. They cannot establish Canadian ownership or label compliance. The existing catalogue fields feed both the comparison and filter, so there is no extra data source to refresh.
 
 The [label quiz](https://coolcode.ca/maplelabel/records/label-quiz/) uses ten pairs, with drawings that identify the choices without copying package artwork. [Compare Atlantic salts](https://coolcode.ca/maplelabel/records/label-quiz/#salt) or [trace Arctic materials](https://coolcode.ca/maplelabel/records/label-quiz/#north). Each answer has links to the two records and their original sources. All questions and answers work without JavaScript. With scripts enabled, picking an answer reveals the explanation, and the question travels in the URL fragment. Answers remain in the open page only.
 

@@ -1,4 +1,4 @@
-import { matching, selection } from "./model.mjs?v=3";
+import { hasNote, matching, selection, topics } from "./model.mjs?v=4";
 const $ = (id) => document.getElementById(id);
 function node(tag, text) {
   const n = document.createElement(tag);
@@ -47,10 +47,11 @@ async function boot() {
       .filter((r) => products.some((p) => p.rule === r.id))
       .map((r) => [r.id, r.name]),
   ]);
+  options("evidence", [["", "Any notes"], ...topics]);
   options("product", listings);
   $("product").value = first.id;
   $("query").value = query.get("q") || "";
-  for (const id of ["province", "category", "rule"]) {
+  for (const id of ["province", "category", "rule", "evidence"]) {
     if ([...$(id).options].some((o) => o.value === query.get(id)))
       $(id).value = query.get(id);
   }
@@ -65,35 +66,40 @@ async function boot() {
       listings.filter(([id]) => id !== left.id),
     );
     $("compare").value = right.id;
-    $("pair-summary").textContent = left.brand + " and " + right.brand +
-      ". Check ingredients, processing and ownership separately. A blank in the evidence leaves that question open.";
+    $("pair-summary").textContent =
+      "Read across each row. A note may cover just one ingredient or a past owner. A gap means this record leaves the question open.";
+    const pair = [left, right];
+    const table = node("table");
+    table.setAttribute("aria-label", "What the sources say about each product");
+    const header = table.createTHead().insertRow();
+    for (const p of pair) {
+      const th = node("th");
+      th.scope = "col";
+      th.append(node("small", p.brand), link(p.name, "./records/" + p.id + "/"));
+      header.append(th);
+    }
+    for (const [field, label] of [["claim","Label or program"], ...topics]) {
+      const group = table.createTBody();
+      const heading = node("th", label);
+      heading.colSpan = 2;
+      heading.scope = "rowgroup";
+      group.insertRow().append(heading);
+      const row = group.insertRow();
+      for (const p of pair) {
+        const cell = row.insertCell();
+        cell.textContent = hasNote(p, field) ? p[field] : "No note in this record.";
+        if (!hasNote(p, field)) cell.className = "unknown";
+      }
+    }
+    $("side-by-side").replaceChildren(table);
     $("share-pair").href = "./?" + new URLSearchParams({product:left.id, compare:right.id}) + "#comparison";
-    $("comparison-cards").replaceChildren(
-      ...[left, right].map((p) => {
+    $("pair-sources").replaceChildren(
+      ...pair.map((p) => {
         const box = node("article");
         box.className = "card";
         const h = node("h3");
         h.append(link(p.name, "./records/" + p.id + "/"));
-        const tag = node("p", p.claim);
-        tag.className = "origin-label";
-        box.append(h, node("p", p.brand), tag);
-        const dl = node("dl");
-        dl.className = "facts";
-        for (const [key, title] of [
-          ["inputs", "Ingredients or materials"],
-          ["processing", "Manufacturing"],
-          ["ownership", "Ownership"],
-        ]) {
-          const row = node("div");
-          row.append(
-            node("dt", title),
-            node("dd", p[key] || "Not specified in the cited sources."),
-          );
-          dl.append(row);
-        }
-        box.append(
-          node("p", p.summary),
-          dl,
+        box.append(h, node("p", p.brand), node("p", p.summary),
           link("Read the original listing", sources.find(s => s.id === p.sources[0]).url),
           node("p", "Reviewed " + (p.reviewed_at || reviewed_at)),
           link("What this wording means", "./records/label-guide/#" + p.rule),
@@ -110,6 +116,7 @@ async function boot() {
       province: $("province").value,
       category: $("category").value,
       rule: $("rule").value,
+      evidence: $("evidence").value,
     };
   }
   function address() {
@@ -125,10 +132,20 @@ async function boot() {
   const limit = 6;
   let expanded = false;
   function showResults() {
-    const hits = matching(products, state(), rules);
+    const filters = state();
+    const candidates = matching(products, {...filters, evidence:""}, rules);
+    for (const option of $("evidence").options) {
+      const field = option.value;
+      const label = topics.find(([key])=>key===field)?.[1] || "Any notes";
+      const total = field ? candidates.filter(p=>hasNote(p,field)).length : candidates.length;
+      option.textContent = label + " (" + total + ")";
+    }
+    const hits = matching(candidates, filters, rules);
     $("count").textContent = hits.length
       ? hits.length + " of " + products.length + " product records"
       : "No match in this selected collection. Clear filters or try a brand, ingredient or place.";
+    if (filters.evidence && hits.length) $("count").textContent +=
+      ". These records mention the subject. Check the wording for dates and gaps.";
     $("more").hidden = hits.length <= limit;
     $("more").textContent = expanded ? "Show fewer" : "Show all " + hits.length + " matches";
     $("more").setAttribute("aria-expanded", String(expanded));
@@ -139,6 +156,11 @@ async function boot() {
           select = node("button", "Compare"),
           name = link(p.name, "./records/" + p.id + "/");
         main.append(name, node("span", p.brand + " · " + p.claim));
+        if (filters.evidence) {
+          const note = node("p",p[filters.evidence]);
+          note.className = "matched-note";
+          main.append(note);
+        }
         select.type = "button";
         select.setAttribute("aria-label", "Compare " + p.name);
         select.addEventListener("click", () => {
@@ -170,7 +192,7 @@ async function boot() {
     expanded = false;
     queueMicrotask(() => {
       $("query").value = "";
-      for (const id of ["province", "category", "rule"]) $(id).value = "";
+      for (const id of ["province", "category", "rule", "evidence"]) $(id).value = "";
       showResults();
       address();
     });
