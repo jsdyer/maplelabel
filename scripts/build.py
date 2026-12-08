@@ -14,6 +14,7 @@ from establishment_pages import publish_establishments
 from label_quiz import quiz
 from shelf import shelf
 from gift_guide import guide
+from local_shelves import publish_local_shelves, ROOT_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://coolcode.ca/maplelabel/'
@@ -42,7 +43,7 @@ def by_id(rows):
 
 def validate(data, status):
     products = by_id(data['products'])
-    if {'label-guide','label-quiz','gift-guide','quebec-cheese-and-coffee'} & set(products):
+    if {'label-guide','label-quiz','gift-guide','quebec-cheese-and-coffee','local-shelves'} & set(products):
         raise ValueError('Product ID collides with an editorial route')
     rules = by_id(data['rules'])
     sources = by_id(data['sources'])
@@ -123,7 +124,7 @@ def build(root=ROOT):
 
         def publish(path,title,heading,desc,body,home=False):
             prefix='../'*path.count('/') if path else './'
-            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+'records/gift-guide/','Gift guide')+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
+            nav=a(prefix,'Maple Label','brand') + '<div>'+a(prefix+ROOT_PATH,'Local shelves')+a(prefix+'records/gift-guide/','Gift guide')+a(prefix+'records/label-quiz/','Label quiz')+a(prefix+'records/','Browse records')+a(prefix+'records/label-guide/','Label guide')+a(prefix+'establishments/','Meat numbers')+'</div>'
             footer=a('https://coolcode.ca/','CoolCode.ca')+a(prefix+'data/catalogue.json','Download the data')+a('https://coolcode.ca/labelcompare/','Compare nutrition labels')+a('https://coolcode.ca/report/?tool=maplelabel','Report a correction')
             head = '' if home else f'<link rel="canonical" href="{BASE+path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
             script = '<script type="module" src="./app.mjs?v=6"></script>' if home else ''
@@ -168,6 +169,7 @@ def build(root=ROOT):
                 'What’s Canadian about these gifts?',
                 'Build a Christmas shopping list from stocking stuffers, food and winter gifts. See where the ingredients came from, who made each item and which details remain unknown.',
                 guide(gifts,products,sources,dataset_date,status['needs_review'],BASE+'records/')+context)
+        publish_local_shelves(read(root/'web/data/local-shelves.json'),products,sources,status,data['reviewed_at'],publish)
         questions=read(root/'web/data/questions.json')
         quiz_path='records/label-quiz/'
         publish(quiz_path,'Canadian product origin quiz with real examples','Can you trace these products?',
@@ -182,7 +184,8 @@ def build(root=ROOT):
                  '<a href="#query">Search products ↓</a></div>'+shelf(products)+'</div>'+filters)
         browse='<section id="by-place" hidden><h2>Explore by place</h2><p>A place can identify a supplier, processor, farm or company. Some products have connections to several places. The filter uses one directory location per product. Search the text to find other connections.</p>'
         browse+='<div id="places" class="shortcuts">'+''.join(a('./?'+urlencode({'province':place})+'#finder',place+' · '+str(sum(p['province']==place for p in products.values()))) for place in places)+'</div></section>'
-        publish('',tool['task_label'],'Made in Canada finder',intro,filters+opening+browse+feature+
+        local_intro='<div class="invitation local-home"><div><strong>Explore local grocery shelves by province</strong><span>Find regional honey, pantry favourites and food makers across Canada.</span></div>'+a(ROOT_PATH,'Browse local shelves','action')+' '+a(ROOT_PATH+'nova-scotia/','Nova Scotia')+' · '+a(ROOT_PATH+'honey/','Honey across Canada')+'</div>'
+        publish('',tool['task_label'],'Made in Canada finder',intro,filters+local_intro+opening+browse+feature+
                 '<p class="opening-links">'+a('./records/','Browse all '+str(len(products))+' records')+
                 a('./establishments/','Look up a meat inspection number')+'</p>'+
                 f'<p class="date">{summary}. Search covers this curated collection. A missing product has no entry here. Filters and comparisons appear in shareable links.</p>'+context,True)
@@ -190,7 +193,7 @@ def build(root=ROOT):
         for r in products.values():groupings.setdefault(r['category'],[]).append(r)
         body='<p>'+a('../','Search and compare products','action')+'</p>'+a('label-guide/','Read the label definitions')
         body+=' · '+a('quebec-cheese-and-coffee/','Québec cheese and coffee compared')
-        body+=' · '+a('label-quiz/','Try the product origin quiz')
+        body+=' · '+a('label-quiz/','Try the product origin quiz')+' · '+a('local-shelves/','Explore local shelves by province')
         for category,rows in sorted(groupings.items()):
             body+=f'<section><h2>{e(category)}</h2><div class="cards">'+''.join(card(row,'../') for row in rows)+'</div></section>'
         publish('records/','Canadian product-origin records by category','Product-origin records',f'Browse {len(products)} named products by category. Each record links to the producer or program that published the claim.',body+context)
@@ -223,6 +226,10 @@ def build(root=ROOT):
             body+='<section><h2>What the sources establish</h2>'+field_list(r)+'</section>'
             body+=f'<section><h2>{e(rule["name"])}</h2><p>{e(rule["description"])}</p>{a("../label-guide/#"+rule["id"],"See how this label compares with other claims")}</section>'
             body+='<section><h2>Read the source evidence</h2>'+links(r,sources,status)+context+'</section>'
+            if r.get('where_to_buy'):
+                body+='<section><h2>Where to look for this product</h2><p>Publisher buying guides and product listings, not live stock or price checks.</p><ul>'+''.join('<li>'+a(sources[k]['url'],sources[k]['name'])+'</li>' for k in r['where_to_buy'])+'</ul></section>'
+            if r['province']:
+                body+='<p>'+a('../local-shelves/'+r['province'].lower().replace(' ','-')+'/','Explore the '+r['province']+' local shelf')+'</p>'
             body+='<section><h2>Compare related records</h2><ul class="related">'
             for key in r['related']:
                 p=products[key]

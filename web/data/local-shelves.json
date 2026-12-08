@@ -1,0 +1,207 @@
+{
+  "reviewed_at": "2026-12-08",
+  "regions": [
+    {
+      "province": "British Columbia",
+      "code": "BC",
+      "slug": "british-columbia",
+      "program": "Buy BC",
+      "links": [
+        {
+          "url": "https://buybc.gov.bc.ca/find-local/buy-bc-products",
+          "label": "Product directory"
+        },
+        {
+          "url": "https://buybc.gov.bc.ca/find-local/buy-bc-retail-partners/",
+          "label": "Retail partners"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Alberta",
+      "code": "AB",
+      "slug": "alberta",
+      "program": "Made in Alberta",
+      "links": [
+        {
+          "url": "https://madeinalberta.co/catalogue",
+          "label": "Product catalogue"
+        },
+        {
+          "url": "https://www.alberta.ca/alberta-food-directories",
+          "label": "Alberta food directories"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Saskatchewan",
+      "code": "SK",
+      "slug": "saskatchewan",
+      "program": "SaskMade Marketplace",
+      "links": [
+        {
+          "url": "https://www.saskmade.ca/",
+          "label": "Local marketplace"
+        },
+        {
+          "url": "https://www.farmtoforksk.ca/local/honey/",
+          "label": "Farm-to-fork honey listings"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Manitoba",
+      "code": "MB",
+      "slug": "manitoba",
+      "program": "Discover Local Food MB",
+      "links": [
+        {
+          "url": "https://www.gov.mb.ca/agriculture/local-food/discover-local-food-mb.html",
+          "label": "Local food guide"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Ontario",
+      "code": "ON",
+      "slug": "ontario",
+      "program": "Foodland Ontario",
+      "links": [
+        {
+          "url": "https://www.ontario.ca/foodland/page/find-and-buy-local-food",
+          "label": "Local food finder"
+        },
+        {
+          "url": "https://www.ontariobee.com/sales-and-services/where-to-buy-honey-products",
+          "label": "Ontario Beekeepers’ directory"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Quebec",
+      "code": "QC",
+      "slug": "quebec",
+      "program": "Aliments du Québec",
+      "links": [
+        {
+          "url": "https://alimentsduquebec.com/en/certified-products",
+          "label": "Certified product directory"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "New Brunswick",
+      "code": "NB",
+      "slug": "new-brunswick",
+      "program": "Buy Local NB",
+      "links": [
+        {
+          "url": "https://buylocalnb.ca/directory/",
+          "label": "Producer directory"
+        },
+        {
+          "url": "https://eatlocalnb.ca/grocery-brands/",
+          "label": "NB grocery brands"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Nova Scotia",
+      "code": "NS",
+      "slug": "nova-scotia",
+      "program": "Nova Scotia Loyal",
+      "links": [
+        {
+          "url": "https://nsloyal.ca/en/directory/",
+          "label": "Local product and maker directory"
+        },
+        {
+          "url": "https://meetyourfarmer.ca/where-to-buy/",
+          "label": "Where to buy Nova Scotia food"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Prince Edward Island",
+      "code": "PE",
+      "slug": "prince-edward-island",
+      "program": "Canada’s Food Island",
+      "links": [
+        {
+          "url": "https://canadasfoodisland.ca/whats-in-season/",
+          "label": "Fresh products and seasons"
+        },
+        {
+          "url": "https://peibeekeepers.ca/local-pei-honey/",
+          "label": "PEI beekeepers’ directory"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Newfoundland and Labrador",
+      "code": "NL",
+      "slug": "newfoundland-and-labrador",
+      "program": "NL Farm Guide",
+      "links": [
+        {
+          "url": "https://www.gov.nl.ca/farm-guide/",
+          "label": "Provincial farm directory"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Yukon",
+      "code": "YT",
+      "slug": "yukon",
+      "program": "Yukon Grown",
+      "links": [
+        {
+          "url": "https://yukon.ca/en/doing-business/support-agriculture/find-provider-yukon-grown-products",
+          "label": "Qualified provider list"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Northwest Territories",
+      "code": "NT",
+      "slug": "northwest-territories",
+      "program": "NWT agriculture",
+      "links": [
+        {
+          "url": "https://www.iti.gov.nt.ca/en/agriculture-sector-profile",
+          "label": "Territorial sector information"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "province": "Nunavut",
+      "code": "NU",
+      "slug": "nunavut",
+      "program": "Nunavut Development Corporation",
+      "links": [
+        {
+          "url": "https://ndcorp.nu.ca/we-invest/subsidiaries/kivalliq-arctic-foods/",
+          "label": "Kivalliq Arctic Foods"
+        },
+        {
+          "url": "https://ndcorp.nu.ca/we-invest/subsidiaries/kitikmeot-foods/",
+          "label": "Kitikmeot Foods"
+        }
+      ],
+      "reviewed_at": "2026-12-08"
+    }
+  ],
+  "guide": "https://inspection.canada.ca/en/making-trading-food/food-labels/labelling/consumers/canadian-food"
+}

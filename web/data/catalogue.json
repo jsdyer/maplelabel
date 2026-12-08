@@ -106,7 +106,8 @@
       "related": [
         "fleur-de-sel",
         "salish-apple-juice"
-      ]
+      ],
+      "shelf_group": "Honey & sweeteners"
     },
     {
       "id": "fleur-de-sel",
@@ -385,7 +386,8 @@
         "creamed-honey",
         "maple-leaf-bottle"
       ],
-      "reviewed_at": "2026-12-04"
+      "reviewed_at": "2026-12-04",
+      "shelf_group": "Honey & sweeteners"
     },
     {
       "id": "juice-100-pure-cranberry",
@@ -896,7 +898,8 @@
         "alfalfa-raw-honey",
         "maple-leaf-bottle"
       ],
-      "reviewed_at": "2026-12-04"
+      "reviewed_at": "2026-12-04",
+      "shelf_group": "Honey & sweeteners"
     },
     {
       "id": "valencia-peanut-butter",
@@ -1283,6 +1286,704 @@
         "harris-hockey-scoreboard"
       ],
       "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "halifax-stingin-hot-honey",
+      "name": "Stingin’ Hot Honey Original",
+      "brand": "Halifax Honey Co.",
+      "province": "Nova Scotia",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Infused and bottled in Nova Scotia",
+      "summary": "The maker describes Atlantic Canadian wildflower nectar and small-batch bottling in Nova Scotia. It does not establish the origin of the chilies.",
+      "inputs": "Wildflower honey from Atlantic Canada; chili origin unspecified.",
+      "processing": "Infused and bottled in Nova Scotia.",
+      "ownership": null,
+      "sources": [
+        "halifax-honey-hot-page",
+        "halifax-honey-retail-page"
+      ],
+      "related": [
+        "halifax-stingin-chili",
+        "alfalfa-raw-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "halifax-honey-retail-page"
+      ]
+    },
+    {
+      "id": "halifax-stingin-chili",
+      "name": "Stingin’ Hot Chili Garlic Sauce",
+      "brand": "Halifax Honey Co.",
+      "province": "Nova Scotia",
+      "category": "Condiments",
+      "shelf_group": "Sauces & seasonings",
+      "rule": "local",
+      "claim": "Made in Nova Scotia (maker statement)",
+      "summary": "The sauce uses the chilies left over from the maker’s hot honey infusions and blends them with garlic. Not every ingredient’s origin is stated.",
+      "inputs": "Chilies from hot honey infusions, garlic and honey; individual growing locations not established.",
+      "processing": "Maker identifies Nova Scotia production.",
+      "ownership": null,
+      "sources": [
+        "halifax-honey-chili-page",
+        "halifax-honey-retail-page"
+      ],
+      "related": [
+        "halifax-stingin-hot-honey",
+        "dill-mustard"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "halifax-honey-retail-page"
+      ]
+    },
+    {
+      "id": "halifax-wildflower-honey",
+      "name": "Wonderful Wildflower Honey",
+      "brand": "Halifax Honey Co.",
+      "province": "Nova Scotia",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Bottled in Nova Scotia",
+      "summary": "The maker identifies Atlantic Canadian sourcing in one listing variant and Nova Scotia sourcing in another. Use the broader regional description unless the jar specifies otherwise.",
+      "inputs": "Wildflower honey from Atlantic Canada; exact hive location not independently confirmed.",
+      "processing": "Bottled in Nova Scotia.",
+      "ownership": null,
+      "sources": [
+        "halifax-honey-wild-page"
+      ],
+      "related": [
+        "cosman-liquid-honey",
+        "halifax-stingin-hot-honey"
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "cosman-liquid-honey",
+      "name": "Liquid Honey (range)",
+      "brand": "Cosman & Whidden",
+      "province": "Nova Scotia",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Nectar gathered across Nova Scotia",
+      "summary": "The apiary describes liquid and creamed honey made from its bees’ fruit blossom, clover and wildflower nectar.",
+      "inputs": "Nectar from across Nova Scotia.",
+      "processing": "Extracted and gently heated for the liquid format; producer describes its bottling operation.",
+      "ownership": null,
+      "sources": [
+        "cosman-honey-page",
+        "cosman-honey-buy"
+      ],
+      "related": [
+        "halifax-wildflower-honey",
+        "cosman-creamed-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "cosman-honey-buy"
+      ]
+    },
+    {
+      "id": "cosman-creamed-honey",
+      "name": "Creamed Honey (range)",
+      "brand": "Cosman & Whidden",
+      "province": "Nova Scotia",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Nectar gathered across Nova Scotia",
+      "summary": "This spreadable format uses honey that the maker says is gathered throughout Nova Scotia.",
+      "inputs": "Nova Scotia nectar.",
+      "processing": "Producer cools and crystallizes the honey.",
+      "ownership": null,
+      "sources": [
+        "cosman-honey-page",
+        "cosman-honey-buy"
+      ],
+      "related": [
+        "cosman-liquid-honey",
+        "creamed-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "cosman-honey-buy"
+      ]
+    },
+    {
+      "id": "farmer-john-summer-savory",
+      "name": "Summer Savory, 28 g",
+      "brand": "Farmer John’s Herbs",
+      "province": "Nova Scotia",
+      "category": "Condiments",
+      "shelf_group": "Sauces & seasonings",
+      "rule": "local",
+      "claim": "Grown on a Nova Scotia farm",
+      "summary": "The 28 g pouch is identified as Canadian-grown summer savory from the producer’s own Nova Scotia farm.",
+      "inputs": "Summer savory grown in Nova Scotia.",
+      "processing": "Packaging location not separately stated.",
+      "ownership": null,
+      "sources": [
+        "farmer-john-savory-page",
+        "farmer-john-retail-page"
+      ],
+      "related": [
+        "fleur-de-sel",
+        "dill-mustard"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "farmer-john-retail-page"
+      ]
+    },
+    {
+      "id": "beary-berry-maple-honey",
+      "name": "Maple Honey",
+      "brand": "Beary Berry Honey",
+      "province": "Alberta",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Alberta honey, Canadian maple syrup",
+      "summary": "The Made in Alberta listing describes a blend of the apiary’s honey and Canadian maple syrup. It does not identify the maple syrup province.",
+      "inputs": "Honey from the maker’s Alberta hives; Canadian maple syrup.",
+      "processing": "Producer describes handcrafted products in its own kitchen near Tofield.",
+      "ownership": "Family-operated apiary.",
+      "sources": [
+        "beary-berry-maple-honey-page",
+        "beary-berry-retail-page"
+      ],
+      "related": [
+        "maple-leaf-bottle",
+        "good-morning-creamed"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "beary-berry-retail-page"
+      ]
+    },
+    {
+      "id": "good-morning-creamed",
+      "name": "Creamed Honey (range)",
+      "brand": "Good Morning Honey",
+      "province": "Alberta",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Made in Alberta (maker statement)",
+      "summary": "The honey shop identifies the creamed honey and describes the business as a Parkland County apiary.",
+      "inputs": "Producer describes raw, unpasteurized honey; the page does not trace each jar to a hive.",
+      "processing": "Maker describes Alberta production.",
+      "ownership": "Family-run farm.",
+      "sources": [
+        "good-morning-honey-page"
+      ],
+      "related": [
+        "beary-berry-maple-honey",
+        "derrco-raw-honey"
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "scottish-mill-wheat",
+      "name": "Organic Whole Wheat Flour",
+      "brand": "The Scottish Mill",
+      "province": "Alberta",
+      "category": "Pantry",
+      "shelf_group": "Baking & grains",
+      "rule": "local",
+      "claim": "Alberta milled flour",
+      "summary": "The Made in Alberta catalogue names this roller-milled flour and describes local organic wheat.",
+      "inputs": "Local organic wheat per listing.",
+      "processing": "Alberta grain milling.",
+      "ownership": null,
+      "sources": [
+        "scottish-mill-flour-page"
+      ],
+      "related": [
+        "red-fife",
+        "steel-cut-oat-blend"
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "kitako-raw-honey",
+      "name": "Raw Honey",
+      "brand": "Kitako Lake Honey",
+      "province": "Saskatchewan",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Saskatchewan honey producer",
+      "summary": "The producer lists raw honey and identifies its Saskatchewan base in Lac Vert.",
+      "inputs": "Producer describes locally produced honey; specific hive locations are not listed.",
+      "processing": "Raw honey format; plant not separately identified.",
+      "ownership": null,
+      "sources": [
+        "kitako-honey-page",
+        "kitako-store-page"
+      ],
+      "related": [
+        "derrco-raw-honey",
+        "kitako-creamed-honey"
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "kitako-creamed-honey",
+      "name": "Creamed Honey",
+      "brand": "Kitako Lake Honey",
+      "province": "Saskatchewan",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Saskatchewan honey producer",
+      "summary": "The maker’s store lists creamed honey in two volumes. Its site describes locally produced honey.",
+      "inputs": "Local honey range; individual batch not traced.",
+      "processing": "Creamed format; manufacturing address not separately specified.",
+      "ownership": null,
+      "sources": [
+        "kitako-store-page",
+        "kitako-honey-page"
+      ],
+      "related": [
+        "kitako-raw-honey",
+        "creamed-honey"
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "derrco-raw-honey",
+      "name": "Natural Raw Honey (range)",
+      "brand": "Derrco Apiaries",
+      "province": "Manitoba",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Manitoba honey",
+      "summary": "The Anola apiary offers natural raw and creamed honey, listing canola, sweet clover and sunflower floral varieties.",
+      "inputs": "Manitoba honey, according to the maker.",
+      "processing": "Raw and unpasteurized; processing location not separately stated.",
+      "ownership": null,
+      "sources": [
+        "derrco-honey-page"
+      ],
+      "related": [
+        "kitako-raw-honey",
+        "good-morning-creamed"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "derrco-honey-page"
+      ]
+    },
+    {
+      "id": "thurston-raw-honey",
+      "name": "Local Ontario Honey – Raw",
+      "brand": "Thurston Honey Bee Co.",
+      "province": "Ontario",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Harvested in Guelph and the Kawarthas",
+      "summary": "The maker identifies the Ontario countryside where its bees gather this wildflower honey.",
+      "inputs": "Ontario wildflower honey.",
+      "processing": "Bottled immediately after harvest; bottling address not specified.",
+      "ownership": null,
+      "sources": [
+        "thurston-raw-honey-page"
+      ],
+      "related": [
+        "alfalfa-raw-honey",
+        "anicet-raw-summer"
+      ],
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "anicet-raw-summer",
+      "name": "Raw Summer Honey",
+      "brand": "Miels d’Anicet",
+      "province": "Quebec",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Hautes-Laurentides honey",
+      "summary": "The seasonal product is harvested in late July. The maker’s separate harvest description locates its apiaries around Ferme-Neuve.",
+      "inputs": "Honey from the producer’s Hautes-Laurentides apiaries; flowers vary by season.",
+      "processing": "Jarred without heating or filtration, according to the maker.",
+      "ownership": null,
+      "sources": [
+        "anicet-raw-summer-page",
+        "anicet-harvest-page",
+        "anicet-retail-page"
+      ],
+      "related": [
+        "thurston-raw-honey",
+        "cosman-liquid-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "anicet-retail-page"
+      ]
+    },
+    {
+      "id": "atlantic-gold-honey",
+      "name": "Unpasteurized Honey (range)",
+      "brand": "Atlantic Gold · Lockhart Apiaries",
+      "province": "New Brunswick",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "New Brunswick honey producer",
+      "summary": "The Allison-based apiary describes mixed wildflower honey; EatLocalNB lists the brand among New Brunswick grocery products.",
+      "inputs": "Mixed wildflower honey; individual hive locations not listed.",
+      "processing": "Unpasteurized; bottling location not stated.",
+      "ownership": null,
+      "sources": [
+        "atlantic-gold-honey-page",
+        "eat-local-nb-grocery-page"
+      ],
+      "related": [
+        "cosman-liquid-honey",
+        "pei-bees-wildflower"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "eat-local-nb-grocery-page"
+      ]
+    },
+    {
+      "id": "47-north-maple",
+      "name": "Organic Maple Syrup (range)",
+      "brand": "47° North",
+      "province": "New Brunswick",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Single-source New Brunswick syrup",
+      "summary": "The producer identifies its South Ridge maple farm in the Miramichi uplands and describes syrup from its own trees without blending from other farms.",
+      "inputs": "Maple sap from the producer’s New Brunswick farm.",
+      "processing": "Producer describes syrup production at its farm; exact bottling facility not given on the cited page.",
+      "ownership": null,
+      "sources": [
+        "47-north-maple-page",
+        "eat-local-nb-grocery-page"
+      ],
+      "related": [
+        "maple-leaf-bottle",
+        "beary-berry-maple-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "eat-local-nb-grocery-page"
+      ]
+    },
+    {
+      "id": "bonte-donair-meat",
+      "name": "Traditional Donair Meat, 300 g",
+      "brand": "Bonté Foods",
+      "province": "New Brunswick",
+      "category": "Meat",
+      "shelf_group": "Meat & seafood",
+      "rule": "local",
+      "claim": "Made at Dieppe plant",
+      "summary": "Bonté’s product catalogue lists this pack; its manufacturing page states all its meats are made at the Dieppe plant.",
+      "inputs": "Origin of livestock and seasonings not disclosed.",
+      "processing": "Meat made in Dieppe, NB, per maker.",
+      "ownership": null,
+      "sources": [
+        "bonte-product-page",
+        "bonte-plant-page",
+        "eat-local-nb-grocery-page"
+      ],
+      "related": [
+        "lesters-smoked-meat",
+        "bonte-donair-sauce"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "eat-local-nb-grocery-page"
+      ]
+    },
+    {
+      "id": "bonte-donair-sauce",
+      "name": "Squeezable Donair Sauce, 250 mL",
+      "brand": "Bonté Foods",
+      "province": "New Brunswick",
+      "category": "Condiments",
+      "shelf_group": "Sauces & seasonings",
+      "rule": "local",
+      "claim": "Listed New Brunswick grocery brand",
+      "summary": "The company catalogue lists the sauce and EatLocalNB includes Bonté donair sauce among NB grocery brands. The company's Dieppe manufacturing claim expressly covers meats, not necessarily sauce.",
+      "inputs": "Ingredient origins not established.",
+      "processing": "Sauce processing location not established.",
+      "ownership": null,
+      "sources": [
+        "bonte-product-page",
+        "eat-local-nb-grocery-page",
+        "bonte-plant-page"
+      ],
+      "related": [
+        "bonte-donair-meat",
+        "frenchs-ketchup"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "eat-local-nb-grocery-page"
+      ]
+    },
+    {
+      "id": "pei-bees-wildflower",
+      "name": "Wildflower Honey, 500 g",
+      "brand": "PEI Bees",
+      "province": "Prince Edward Island",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "PEI wildflower honey",
+      "summary": "The Mermaid-based producer describes local floral sources including clover, fireweed and goldenrod.",
+      "inputs": "Nectar gathered on PEI, according to the maker.",
+      "processing": "Raw and unpasteurized honey; jar filling address not separately specified.",
+      "ownership": null,
+      "sources": [
+        "pei-bees-honey-page"
+      ],
+      "related": [
+        "atlantic-gold-honey",
+        "canoe-cove-wildflower"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "pei-bees-honey-page"
+      ]
+    },
+    {
+      "id": "canoe-cove-wildflower",
+      "name": "Wildflower Honey, 350 g",
+      "brand": "Canoe Cove Honey",
+      "province": "Prince Edward Island",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "PEI honey producer",
+      "summary": "The producer identifies this honey and says it produces honey on PEI. Its site provides links to Island retail locations.",
+      "inputs": "Honey described as natural and from PEI; individual hive locations not listed.",
+      "processing": "Unpasteurized; facility not separately identified.",
+      "ownership": null,
+      "sources": [
+        "canoe-cove-honey-page"
+      ],
+      "related": [
+        "pei-bees-wildflower",
+        "cosman-liquid-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "canoe-cove-honey-page"
+      ]
+    },
+    {
+      "id": "adelaide-nl-honey",
+      "name": "Honey (producer-listed range)",
+      "brand": "Adelaide’s Newfoundland Honey",
+      "province": "Newfoundland and Labrador",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Listed in NL Farm Guide",
+      "summary": "The provincial farm directory lists this Avalon producer for honey and honey products. It does not provide individual pack sizes or certification.",
+      "inputs": "Honey product range listed; specific hive or batch origin not stated.",
+      "processing": "Not specified.",
+      "ownership": null,
+      "sources": [
+        "nl-farm-honey-page"
+      ],
+      "related": [
+        "atlantic-gold-honey",
+        "pei-bees-wildflower"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "nl-farm-honey-page"
+      ]
+    },
+    {
+      "id": "silver-line-honey",
+      "name": "Honey (provider-listed range)",
+      "brand": "Silver Line Farm",
+      "province": "Yukon",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Yukon Grown provider listing",
+      "summary": "The Yukon government lists Silver Line Farm for honey under Yukon Grown. The directory names Whitehorse as a community served, not a hive location.",
+      "inputs": "Provider-listed honey; individual hive location not stated.",
+      "processing": "Not specified.",
+      "ownership": null,
+      "sources": [
+        "yukon-grown-products-page"
+      ],
+      "related": [
+        "kitako-raw-honey",
+        "alfalfa-raw-honey"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "yukon-grown-products-page"
+      ]
+    },
+    {
+      "id": "uncle-berwyn-birch",
+      "name": "Birch Syrup (range)",
+      "brand": "Uncle Berwyn’s",
+      "province": "Yukon",
+      "category": "Pantry",
+      "shelf_group": "Honey & sweeteners",
+      "rule": "local",
+      "claim": "Yukon Grown provider listing",
+      "summary": "The Yukon government lists the maker for birch syrup, serving Whitehorse and Dawson. The listing does not identify individual bottle sizes.",
+      "inputs": "Birch syrup; exact sap harvest location not specified.",
+      "processing": "Not specified.",
+      "ownership": null,
+      "sources": [
+        "yukon-grown-products-page"
+      ],
+      "related": [
+        "maple-leaf-bottle",
+        "47-north-maple"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "yukon-grown-products-page"
+      ]
+    },
+    {
+      "id": "hinterland-flour",
+      "name": "Flour (range)",
+      "brand": "Hinterland Flour Mill",
+      "province": "Yukon",
+      "category": "Pantry",
+      "shelf_group": "Baking & grains",
+      "rule": "local",
+      "claim": "Yukon Grown provider listing",
+      "summary": "The government directory lists flour, grains and baking mixes; it also identifies Yukon retailers that carry Hinterland products.",
+      "inputs": "Grain sources not itemized in the directory.",
+      "processing": "Listed Yukon mill; individual manufacturing details not specified.",
+      "ownership": null,
+      "sources": [
+        "yukon-grown-products-page"
+      ],
+      "related": [
+        "scottish-mill-wheat",
+        "red-fife"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "yukon-grown-products-page"
+      ]
+    },
+    {
+      "id": "frost-hardy-jam",
+      "name": "Haskap Jam (range)",
+      "brand": "Frost Hardy Farm",
+      "province": "Yukon",
+      "category": "Pantry",
+      "shelf_group": "Fresh & preserved foods",
+      "rule": "local",
+      "claim": "Yukon Grown provider listing",
+      "summary": "The territorial directory lists haskap jam, butter and chutney from Frost Hardy Farm, serving Whitehorse and Marsh Lake.",
+      "inputs": "Haskap product; additional ingredient origins unspecified.",
+      "processing": "Not specified.",
+      "ownership": null,
+      "sources": [
+        "yukon-grown-products-page"
+      ],
+      "related": [
+        "applesnax-puree",
+        "maple-leaf-bottle"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "yukon-grown-products-page"
+      ]
+    },
+    {
+      "id": "bush-order-pastries",
+      "name": "Laminated Pastries (range)",
+      "brand": "Bush Order Provisions",
+      "province": "Northwest Territories",
+      "category": "Bakery",
+      "shelf_group": "Baking & grains",
+      "rule": "local",
+      "claim": "Yellowknife bakery; Ontario butter",
+      "summary": "The Yellowknife farm store describes hand-laminated pastries using butter from a family farm in Ontario. It is a useful example of local production with ingredients from another province.",
+      "inputs": "Ontario butter per maker; other ingredients not specified.",
+      "processing": "Made in the bakery’s kitchen in Yellowknife.",
+      "ownership": null,
+      "sources": [
+        "bush-order-pastries-page"
+      ],
+      "related": [
+        "nutrifrance-maple-muffin",
+        "hinterland-flour"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "bush-order-pastries-page"
+      ]
+    },
+    {
+      "id": "kivalliq-cold-smoked-char",
+      "name": "Cold-smoked Arctic Char",
+      "brand": "Kivalliq Arctic Foods",
+      "province": "Nunavut",
+      "category": "Seafood",
+      "shelf_group": "Meat & seafood",
+      "rule": "local",
+      "claim": "Nunavut harvest and processing",
+      "summary": "The Nunavut Development Corporation names cold-smoked char as one of the Rankin Inlet plant’s products supplied by Nunavut harvesters and fishers.",
+      "inputs": "Arctic char from Nunavut harvesters; exact catch location unspecified.",
+      "processing": "Processed in Rankin Inlet.",
+      "ownership": null,
+      "sources": [
+        "kivalliq-char-page"
+      ],
+      "related": [
+        "gold-pouch-of-wild-smoked-sockeye-salmon",
+        "kitikmeot-muskox-burger"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "kivalliq-char-page"
+      ]
+    },
+    {
+      "id": "kitikmeot-muskox-burger",
+      "name": "Muskox Burger",
+      "brand": "Kitikmeot Foods",
+      "province": "Nunavut",
+      "category": "Meat",
+      "shelf_group": "Meat & seafood",
+      "rule": "local",
+      "claim": "Local harvest and Cambridge Bay processing",
+      "summary": "The Nunavut Development Corporation describes muskox harvested by local hunters and the Cambridge Bay processor’s original muskox burger.",
+      "inputs": "Locally harvested muskox; other ingredients unspecified.",
+      "processing": "Cambridge Bay plant.",
+      "ownership": null,
+      "sources": [
+        "kitikmeot-burger-page"
+      ],
+      "related": [
+        "bonte-donair-meat",
+        "kivalliq-cold-smoked-char"
+      ],
+      "reviewed_at": "2026-12-08",
+      "where_to_buy": [
+        "kitikmeot-burger-page"
+      ]
     }
   ],
   "rules": [
@@ -2205,6 +2906,368 @@
         "semolina"
       ],
       "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "halifax-honey-hot-page",
+      "name": "Halifax Honey Co. · Stingin’ Hot Honey Original",
+      "url": "https://halifaxhoney.com/products/stingin-hot-honey-original",
+      "anchors": [
+        "Stingin' Hot Honey Original",
+        "Infused & Bottled in Nova Scotia",
+        "Atlantic Canada"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "halifax-honey-chili-page",
+      "name": "Halifax Honey Co. · Stingin’ Hot Chili Garlic Sauce",
+      "url": "https://halifaxhoney.com/products/stingin-hot-chili-garlic-sauce-with-wildflower-honey",
+      "anchors": [
+        "Stingin’ Hot Chili Garlic Sauce",
+        "Made in Nova Scotia",
+        "chilies strained"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "halifax-honey-wild-page",
+      "name": "Halifax Honey Co. · Wonderful Wildflower Honey",
+      "url": "https://halifaxhoney.com/products/wildflower-honey",
+      "anchors": [
+        "Wonderful Wildflower Honey",
+        "Made in Nova Scotia",
+        "Infused & Bottled in Nova Scotia"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "halifax-honey-retail-page",
+      "name": "Luminate Co · Halifax Honey Company retail selection",
+      "url": "https://luminateco.ca/collections/vendors?q=Halifax+Honey+Company",
+      "anchors": [
+        "Halifax Honey Company",
+        "Stingin' Hot Chili Garlic Sauce",
+        "Bedford & Dartmouth"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "cosman-honey-page",
+      "name": "Cosman & Whidden · Honey and production",
+      "url": "https://www.novascotiahoney.com/honey.htm",
+      "anchors": [
+        "across Nova Scotia",
+        "liquid or creamed form"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "cosman-honey-buy",
+      "name": "Cosman & Whidden · Availability by community",
+      "url": "https://www.novascotiahoney.com/availability.htm",
+      "anchors": [
+        "Greenwich",
+        "Halifax HRM Region"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "farmer-john-savory-page",
+      "name": "Farmer John's Herbs · Summer Savory 28g",
+      "url": "https://farmerjohnsherbs.com/summer-savory-28g/",
+      "anchors": [
+        "Summer Savory 28g",
+        "100% Canadian Grown Summer Savory from our farm in Nova Scotia"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "farmer-john-retail-page",
+      "name": "Farmer John's Herbs · Retail locations",
+      "url": "https://farmerjohnsherbs.com/retail/",
+      "anchors": [
+        "Major Retail Stores",
+        "Atlantic Canada"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "beary-berry-maple-honey-page",
+      "name": "Made in Alberta · Beary Berry Maple Honey",
+      "url": "https://madeinalberta.co/product/maple-honey",
+      "anchors": [
+        "Maple Honey",
+        "pure Alberta unpasteurized honey",
+        "pure Canadian maple syrup"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "beary-berry-retail-page",
+      "name": "Beary Berry Honey · Where to buy",
+      "url": "https://bearyberryhoney.com/where-to-buy/",
+      "anchors": [
+        "Retail Stores",
+        "Alberta"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "good-morning-honey-page",
+      "name": "Good Morning Honey · Honey shop",
+      "url": "https://www.goodmorninghoney.com/shop/honey/",
+      "anchors": [
+        "Creamed Honey",
+        "Made in Alberta",
+        "Parkland County"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "scottish-mill-flour-page",
+      "name": "Made in Alberta · The Scottish Mill Organic Whole Wheat Flour",
+      "url": "https://madeinalberta.co/product/organic-whole-wheat-flour",
+      "anchors": [
+        "Organic Whole Wheat Flour",
+        "Pure Alberta milled organic flour",
+        "local, organic wheat"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "kitako-honey-page",
+      "name": "Kitako Lake Honey · Honey product range",
+      "url": "https://kitakolakehoney.com/",
+      "anchors": [
+        "Raw Honey",
+        "Lac Vert, SK",
+        "locally produced Honey"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "kitako-store-page",
+      "name": "Kitako Lake Honey · Store",
+      "url": "https://kitakolakehoney.com/collections/store",
+      "anchors": [
+        "Creamed Honey",
+        "Saskatoon Berry",
+        "Raw Honey"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "derrco-honey-page",
+      "name": "Derrco Apiaries · Manitoba Honey",
+      "url": "https://www.derrcoapiaries.com/honey",
+      "anchors": [
+        "MANITOBA HONEY",
+        "Creamed or Natural Raw",
+        "Anola, Manitoba"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "thurston-raw-honey-page",
+      "name": "Thurston Honey Bee Co. · Local Ontario Honey – Raw",
+      "url": "https://thurstonhoneybeeco.ca/products/local-ontario-honey-raw",
+      "anchors": [
+        "Local Ontario Honey - Raw",
+        "Guelph and The Kawarthas"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "anicet-raw-summer-page",
+      "name": "Miels d'Anicet · Raw Summer honey",
+      "url": "https://mielsdanicet.com/en-ca/honeys/raw-honeys/p/raw-summer-honey/",
+      "anchors": [
+        "Raw Summer honey",
+        "Late July"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "anicet-harvest-page",
+      "name": "Miels d'Anicet · Harvest and artisanal production",
+      "url": "https://mielsdanicet.com/en-ca/about-us/harvest-and-artisanal-production/",
+      "anchors": [
+        "Hautes-Laurentides",
+        "Ferme-Neuve"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "anicet-retail-page",
+      "name": "Miels d'Anicet · Trouver nos produits",
+      "url": "https://mielsdanicet.com/fr-ca/trouver-nos-produits/",
+      "anchors": [
+        "Trouver nos produits",
+        "plusieurs magasins du Québec"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "atlantic-gold-honey-page",
+      "name": "Lockhart Apiaries · Atlantic Gold honey",
+      "url": "https://atlanticgoldhoney.ca/Products/",
+      "anchors": [
+        "Our Honey",
+        "unpasteurized",
+        "Allison, NB"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "eat-local-nb-grocery-page",
+      "name": "EatLocalNB · NB grocery brands",
+      "url": "https://eatlocalnb.ca/grocery-brands/",
+      "anchors": [
+        "Atlantic Gold (Lockhart Apiaries)",
+        "47° North Foods",
+        "Bonté Foods"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "47-north-maple-page",
+      "name": "47° North · Organic maple products",
+      "url": "https://47northfoods.com/home-domestic/",
+      "anchors": [
+        "South Ridge Maple Farm",
+        "New Brunswick, Canada",
+        "Single Source"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "bonte-product-page",
+      "name": "Chris Brothers · Bonté product catalogue",
+      "url": "https://chrisbrothers.ca/our-products/",
+      "anchors": [
+        "Donair Meat Traditional 300g Bonté",
+        "Donair Sauce Squeezable 250mL Bonté"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "bonte-plant-page",
+      "name": "Bonté Foods · Dieppe manufacturing",
+      "url": "https://www.bonte.ca/catalog/1",
+      "anchors": [
+        "all meats made right here",
+        "Dieppe, New Brunswick plant"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "pei-bees-honey-page",
+      "name": "PEI Bees · Local PEI Honey",
+      "url": "https://peibees.com/local-pei-honey/",
+      "anchors": [
+        "floral sources found locally on PEI",
+        "wildflower",
+        "375 ml Jars (500g)"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "canoe-cove-honey-page",
+      "name": "Canoe Cove Honey · Products and retailers",
+      "url": "https://canoecovehoney.com/",
+      "anchors": [
+        "Wildflower Honey | 350g",
+        "boutique honey producer",
+        "Where to buy"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "nl-farm-honey-page",
+      "name": "Government of Newfoundland and Labrador · Eastern and Avalon farms",
+      "url": "https://www.gov.nl.ca/farm-guide/farm-directory/eastern-and-avalon-region/",
+      "anchors": [
+        "Adelaide’s Newfoundland Honey Inc.",
+        "Honey/Honey Products",
+        "Baccalieu Trail Honey Bees"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "yukon-grown-products-page",
+      "name": "Government of Yukon · Yukon Grown providers",
+      "url": "https://yukon.ca/en/doing-business/support-agriculture/find-provider-yukon-grown-products",
+      "anchors": [
+        "Silver Line Farm",
+        "Frost Hardy Farm",
+        "Hinterland Flour Mill",
+        "Uncle Berwyn’s Yukon Birch syrup"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "bush-order-pastries-page",
+      "name": "Bush Order Provisions · Yellowknife bakery",
+      "url": "https://bushorder.ca/",
+      "anchors": [
+        "Laminated pastries",
+        "butter from a family farm in Ontario",
+        "Yellowknife"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "kivalliq-char-page",
+      "name": "Nunavut Development Corporation · Kivalliq Arctic Foods",
+      "url": "https://ndcorp.nu.ca/we-invest/subsidiaries/kivalliq-arctic-foods/",
+      "anchors": [
+        "Rankin Inlet",
+        "cold-smoked char",
+        "harvesters and fishers from across Nunavut"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "kitikmeot-burger-page",
+      "name": "Nunavut Development Corporation · Kitikmeot Foods",
+      "url": "https://ndcorp.nu.ca/we-invest/subsidiaries/kitikmeot-foods/",
+      "anchors": [
+        "Cambridge Bay",
+        "All muskox meat is harvested in the area",
+        "original muskox burger"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
     }
   ]
 }

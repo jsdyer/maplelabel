@@ -42,7 +42,7 @@ class Records(unittest.TestCase):
         self.assertIn(BASE+'records/',urls)
         directory = json.loads((self.root/'web/data/establishments.json').read_text())
         establishments = directory['records'] + directory.get('earlier', [])
-        self.assertEqual(len(urls), len(self.data['products']) + 6 + len({r['slug'] for r in establishments}))
+        self.assertEqual(len(urls), len(self.data['products']) + 6 + 15 + len({r['slug'] for r in establishments}))
         visited=set();queue=[BASE+'records/']
         while queue:
             u=queue.pop()
@@ -62,6 +62,26 @@ class Records(unittest.TestCase):
         self.assertIn('Aliments préparés au Québec',comparison)
         self.assertIn('roast',comparison.lower())
         self.assertIn('https://alimentsduquebec.com/',comparison)
+
+    def test_local_shelves_include_regions_food_and_sources(self):
+        from local_shelves import is_honey
+        build(self.root)
+        root=self.root/'dist/records/local-shelves'
+        config=json.loads((self.root/'web/data/local-shelves.json').read_text())
+        self.assertEqual(len(config['regions']),13)
+        for region in config['regions']:
+            page=root/region['slug']/'index.html'
+            self.assertTrue(page.exists())
+            self.assertIn(region['links'][0]['url'],Page(page).urls)
+        ns=(root/'nova-scotia/index.html').read_text()
+        self.assertIn('Stingin’ Hot Chili Garlic Sauce',ns)
+        self.assertIn('Summer Savory, 28 g',ns)
+        self.assertIn('Buying guide',ns)
+        honey=root/'honey/index.html'
+        for p in self.data['products']:
+            if is_honey(p):
+                self.assertIn('../../../records/'+p['id']+'/',Page(honey).urls)
+        self.assertNotIn('Maple Syrup Leaf Bottle',honey.read_text())
 
     def test_earlier_number_survives_refresh_until_it_returns(self):
         row = {"slug":"051"}

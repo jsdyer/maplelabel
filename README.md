@@ -9,6 +9,12 @@ Filter by ingredients, manufacturing or ownership. Try the label quiz or build a
 Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised.
 <!-- /coolcode:guide -->
 
+## Local shelves across Canada
+
+[Browse local shelves](https://coolcode.ca/maplelabel/records/local-shelves/) for all ten provinces and three territories, or jump to [Nova Scotia](https://coolcode.ca/maplelabel/records/local-shelves/nova-scotia/) and [honey across Canada](https://coolcode.ca/maplelabel/records/local-shelves/honey/). The shelf pages reuse the same dated catalogue, group regional products and include direct links to product records and publisher buying guides when available. The illustrated packaging is generic, not a product photograph or certification mark. All pages work without JavaScript. The regional directories in `web/data/local-shelves.json` are selected, individually reviewed discovery resources, not copied inventories or blanket certifications. A listing does not establish current stock, price, ingredient origin or Canadian ownership.
+
+The December 8 edition adds 28 individually reviewed product and clearly labelled product-family records. The full catalogue is now 88 products. The honey view includes only records identified in the honey/sweetener shelf group whose names refer to honey (not maple or birch syrup). Records with a Canadian but no specific provincial connection are shown separately on the honey page. Add more products using the normal catalogue schema, optional `shelf_group` from `scripts/local_shelves.py`, and optional `where_to_buy` array of source IDs already cited by that record. Update status counts while preserving the previous full-review and scheduled-check dates; the build generates each regional shelf, the honey page and sitemap from the saved records. Add or revisit regional buying directories in `web/data/local-shelves.json`, with real review dates.
+
 ## Christmas gift guide
 
 The [gift guide](https://coolcode.ca/maplelabel/records/gift-guide/) draws every product claim, source and review date from the existing catalogue. Try [a maple syrup and thermal socks shortlist](https://coolcode.ca/maplelabel/records/gift-guide/#list=maple-leaf-bottle,stanfields-thermal-socks). Each name opens the full evidence. The examples have different Canadian connections. Check the package, price and availability before purchase.
