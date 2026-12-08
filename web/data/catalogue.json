@@ -128,7 +128,8 @@
         "bonavista-salt",
         "maple-leaf-bottle",
         "steel-cut-oat-blend"
-      ]
+      ],
+      "shelf_group": "Sauces & seasonings"
     },
     {
       "id": "steel-cut-oat-blend",
@@ -151,7 +152,8 @@
         "red-fife",
         "oka-original",
         "fleur-de-sel"
-      ]
+      ],
+      "shelf_group": "Baking & grains"
     },
     {
       "id": "roustan-hockey-sticks",
@@ -364,7 +366,8 @@
       "related": [
         "cold-pressed-juice-pure-bc-apple"
       ],
-      "reviewed_at": "2026-12-04"
+      "reviewed_at": "2026-12-04",
+      "shelf_group": "Fresh & preserved foods"
     },
     {
       "id": "alfalfa-raw-honey",
@@ -877,7 +880,8 @@
         "fleur-de-sel",
         "maple-leaf-bottle"
       ],
-      "reviewed_at": "2026-12-04"
+      "reviewed_at": "2026-12-04",
+      "shelf_group": "Sauces & seasonings"
     },
     {
       "id": "creamed-honey",
@@ -942,7 +946,8 @@
         "steel-cut-oat-blend",
         "oat-original"
       ],
-      "reviewed_at": "2026-12-04"
+      "reviewed_at": "2026-12-04",
+      "shelf_group": "Baking & grains"
     },
     {
       "id": "detli-soap",
@@ -1048,7 +1053,8 @@
         "catelli-multigrain",
         "coffee-crisp"
       ],
-      "reviewed_at": "2026-12-07"
+      "reviewed_at": "2026-12-07",
+      "shelf_group": "Baking & grains"
     },
     {
       "id": "coffee-crisp",
@@ -1199,7 +1205,8 @@
         "catelli-whole-grains",
         "original-shreddies"
       ],
-      "reviewed_at": "2026-12-07"
+      "reviewed_at": "2026-12-07",
+      "shelf_group": "Baking & grains"
     },
     {
       "id": "catelli-whole-grains",
@@ -1221,7 +1228,8 @@
         "catelli-multigrain",
         "original-shreddies"
       ],
-      "reviewed_at": "2026-12-07"
+      "reviewed_at": "2026-12-07",
+      "shelf_group": "Baking & grains"
     },
     {
       "id": "hemp-hearts",
@@ -1353,7 +1361,8 @@
       "processing": "Bottled in Nova Scotia.",
       "ownership": null,
       "sources": [
-        "halifax-honey-wild-page"
+        "halifax-honey-wild-page",
+        "halifax-honey-wild-regional-page"
       ],
       "related": [
         "cosman-liquid-honey",
@@ -1796,7 +1805,7 @@
       "claim": "Listed in NL Farm Guide",
       "summary": "The provincial farm directory lists this Avalon producer for honey and honey products. It does not provide individual pack sizes or certification.",
       "inputs": "Honey product range listed; specific hive or batch origin not stated.",
-      "processing": "Not specified.",
+      "processing": null,
       "ownership": null,
       "sources": [
         "nl-farm-honey-page"
@@ -1821,7 +1830,7 @@
       "claim": "Yukon Grown provider listing",
       "summary": "The Yukon government lists Silver Line Farm for honey under Yukon Grown. The directory names Whitehorse as a community served, not a hive location.",
       "inputs": "Provider-listed honey; individual hive location not stated.",
-      "processing": "Not specified.",
+      "processing": null,
       "ownership": null,
       "sources": [
         "yukon-grown-products-page"
@@ -1846,7 +1855,7 @@
       "claim": "Yukon Grown provider listing",
       "summary": "The Yukon government lists the maker for birch syrup, serving Whitehorse and Dawson. The listing does not identify individual bottle sizes.",
       "inputs": "Birch syrup; exact sap harvest location not specified.",
-      "processing": "Not specified.",
+      "processing": null,
       "ownership": null,
       "sources": [
         "yukon-grown-products-page"
@@ -1896,7 +1905,7 @@
       "claim": "Yukon Grown provider listing",
       "summary": "The territorial directory lists haskap jam, butter and chutney from Frost Hardy Farm, serving Whitehorse and Marsh Lake.",
       "inputs": "Haskap product; additional ingredient origins unspecified.",
-      "processing": "Not specified.",
+      "processing": null,
       "ownership": null,
       "sources": [
         "yukon-grown-products-page"
@@ -3265,6 +3274,17 @@
         "Cambridge Bay",
         "All muskox meat is harvested in the area",
         "original muskox burger"
+      ],
+      "mode": "editorial",
+      "reviewed_at": "2026-12-08"
+    },
+    {
+      "id": "halifax-honey-wild-regional-page",
+      "name": "Halifax Honey Co. · Wonderful Wildflower Honey (regional wording)",
+      "url": "https://halifaxhoney.com/products/wildflower-honey?variant=45151548014786",
+      "anchors": [
+        "Wonderful Wildflower Honey",
+        "Atlantic Canadian beekeepers"
       ],
       "mode": "editorial",
       "reviewed_at": "2026-12-08"

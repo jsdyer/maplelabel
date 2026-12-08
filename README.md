@@ -7,6 +7,7 @@ Pick an illustrated pair or choose Keep to compare beside a product. Search agai
 
 Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence.
 Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised.
+Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available.
 <!-- /coolcode:guide -->
 
 ## Local shelves across Canada

@@ -73,6 +73,14 @@
     {
       "path": "records/kick-ass-coffee/",
       "title": "Where does Kicking Horse get the beans for its Kick Ass coffee?"
+    },
+    {
+      "path": "records/local-shelves/",
+      "title": "Discover local food from every Canadian province and territory"
+    },
+    {
+      "path": "records/local-shelves/honey/",
+      "title": "Explore Canadian honey by province and territory"
     }
   ]
 }

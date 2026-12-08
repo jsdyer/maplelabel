@@ -1,6 +1,6 @@
 """Publish a regional grocery-shelf view from the same curated product records."""
 from html import escape
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, quote
 from datetime import date
 from collections import defaultdict
 
@@ -89,7 +89,7 @@ def publish_local_shelves(cfg,products,sources,status,edition,publish):
         for p in regional: buckets[group(p)].append(p)
         ordered=[g for g in ORDER if buckets[g]]
         root='../../../'
-        body=f'<p class="opening-links">{a("../","← All local shelves")}{a("../honey/","Compare honey across Canada")}{a(root+"?province="+__import__("urllib.parse",fromlist=["quote"]).quote(province)+"#finder","Search and compare these products")}</p>'
+        body=f'<p class="opening-links">{a("../","← All local shelves")}{a("../honey/","Compare honey across Canada")}{a(root+"?province="+quote(province)+"#finder","Search and compare these products")}</p>'
         body+=f'<div class="local-hero"><div><strong>{e(r["program"])}</strong><p>Explore more regional products in the original directories.</p><div class="opening-links">'+''.join(a(l['url'],l['label']+' ↗') for l in r['links'])+f'</div><small>Directory reviewed {e(r["reviewed_at"])}</small></div></div>'
         body+=caveat
         body+='<div class="shortcuts">'+''.join(a('#group-'+str(ORDER.index(g)),g+' · '+str(len(buckets[g]))) for g in ordered)+'</div>'
